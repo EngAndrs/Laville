@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+  <!-- ============================================================
+       HEAD – Metadados, SEO, acessibilidade e importação de recursos
+       Nada aqui é visível para o usuário, mas é fundamental para
+       funcionamento, indexação e performance do site
+       ============================================================ -->
+
+  <!-- Define a codificação de caracteres como UTF-8, permitindo acentos e símbolos -->
+  <meta charset="UTF-8" />
+
+  <!-- Torna o site responsivo: a largura se ajusta ao dispositivo e a escala inicial é 1:1 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Descrição exibida pelos motores de busca (Google, Bing) nos resultados – SEO -->
+  <meta name="description" content="LAVille Lavanderia Blue – Lavamos, cuidamos e entregamos com qualidade. Serviços de lavanderia com coleta e entrega em domicílio." />
+
+  <!-- Palavras-chave para indexação nos motores de busca – SEO -->
+  <meta name="keywords" content="lavanderia, lavagem de roupas, coleta e entrega, lavanderia blue, LAVille" />
+
+  <!-- Identifica o autor/responsável pelo site -->
+  <meta name="author" content="LAVille Lavanderia Blue" />
+
+  <!-- Open Graph: título exibido ao compartilhar o link em redes sociais (Facebook, WhatsApp, etc.) -->
+  <meta property="og:title" content="LAVille Lavanderia Blue" />
+
+  <!-- Open Graph: descrição exibida no card de compartilhamento nas redes sociais -->
+  <meta property="og:description" content="Lavamos, cuidamos e entregamos com qualidade." />
+
+  <!-- Open Graph: indica que este link representa um site completo (não artigo ou perfil) -->
+  <meta property="og:type" content="website" />
+
+  <!-- Título exibido na aba do navegador e nos favoritos -->
+  <title>LAVille Lavanderia Blue</title>
+
+  <!-- Pré-conexão com o servidor do Google Fonts para reduzir latência no carregamento das fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <!-- Pré-conexão com o servidor de fontes estáticas; crossorigin necessário por questões de CORS -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Importa duas fontes do Google Fonts:
+       - Playfair Display (pesos 400, 600, 700): usada em títulos elegantes e serifados
+       - DM Sans (pesos 300, 400, 500, 600): usada no corpo do texto, limpa e moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Importa a folha de estilos principal (style.css) que controla todo o visual do site -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       role="banner" é o landmark ARIA padrão para o cabeçalho principal do site
+       id="header" é usado pelo JavaScript para adicionar classe .scrolled ao rolar
+       ============================================================ -->
+  <header class="header" id="header" role="banner">
+
+    <!-- Wrapper centralizado que usa flexbox para alinhar logo, nav e botão -->
+    <div class="container header-inner">
+
+      <!-- ── LOGO ──────────────────────────────────────────────
+           Link clicável que retorna ao topo da página (#inicio)
+           aria-label descreve o destino para leitores de tela que não verão o texto visual -->
+      <a href="#inicio" class="logo" aria-label="LAVille Lavanderia Blue - Início">
+
+        <!-- Ícone da logo: -->
+        <div class="logo-icon">
+          <img src="logo.png" alt="Logo da empresa">
+        </div>
+
+        <!-- Textos da logo posicionados à direita do ícone 
+        <div class="logo-text">
+          <span class="logo-name">LAVille</span>        -- Nome principal em Playfair Display 
+          <span class="logo-sub">Lavanderia Blue</span> -- Subtítulo em letra pequena e maiúscula 
+        </div>
+      </a>
+      -- /LOGO -->
+
+      <!-- ── MENU DE NAVEGAÇÃO PRINCIPAL ───────────────────────
+           aria-label="Menu principal" diferencia esta nav de outras navs da página
+           id="nav" é referenciado pelo botão hambúrguer via aria-controls -->
+      <nav class="nav" id="nav" aria-label="Menu principal">
+
+        <!-- Lista de links; role="list" reforça semântica para tecnologias assistivas -->
+        <ul class="nav-list" role="list">
+          <!-- Cada item leva a uma seção da página via âncora (#id) -->
+          <li><a href="#inicio"      class="nav-link">Início</a></li>
+          <li><a href="#servicos"    class="nav-link">Serviços</a></li>
+          <!-- <li><a href="#planos"      class="nav-link">Planos</a></li> -->
+          <li><a href="#sobre"       class="nav-link">Sobre Nós</a></li>
+          <!--<li><a href="#depoimentos" class="nav-link">Depoimentos</a></li> -->
+          <li><a href="#contato"     class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+      <!-- /MENU DE NAVEGAÇÃO PRINCIPAL -->
+
+      <!-- ── BOTÃO CTA DO HEADER ───────────────────────────────
+           Visível apenas em desktop (oculto em mobile via CSS com display:none)
+           Leva diretamente ao formulário de contato -->
+      <a href="#contato" class="btn btn-primary header-cta" aria-label="Solicitar orçamento">
+        Solicitar Orçamento
+      </a>
+
+      <!-- ── BOTÃO HAMBÚRGUER (somente mobile) ─────────────────
+           Controlado pelo JavaScript: alterna o menu mobile
+           aria-expanded="false" informa leitores de tela que o menu está fechado (atualizado pelo JS)
+           aria-controls="nav" aponta para o elemento que este botão controla -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <!-- Três spans formam as três linhas do ícone hambúrguer (animadas pelo CSS quando aberto) -->
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <!-- /container header-inner -->
+
+  </header>
+
+  <!-- ============================================================
+       MAIN – Região de conteúdo principal da página
+       ============================================================ -->
+  <main>
+
+    <!-- ==========================================================
+         SEÇÃO 1 – HERO (Banner Principal)
+         Ocupa 100vh e apresenta o título, subtítulo e CTAs principais
+         id="inicio" é o destino do link "Início" no menu de navegação
+         aria-labelledby="hero-title" associa a seção ao seu H1 para acessibilidade
+         ========================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+
+      <!-- ── FUNDO ANIMADO DO HERO ─────────────────────────────
+           Contém elementos decorativos animados via CSS (ondas e bolhas)
+           aria-hidden="true" remove todos esses elementos do fluxo de leitores de tela -->
+      <div class="hero-bg" aria-hidden="true">
+        <!-- Ondas circulares com gradiente radial, animadas com keyframe "float" -->
+        <div class="hero-wave wave-1"></div> <!-- Onda grande no canto superior direito -->
+        <div class="hero-wave wave-2"></div> <!-- Onda menor no canto inferior esquerdo -->
+        <!-- Bolhas flutuantes: cada uma tem tamanho e atraso de animação únicos -->
+        <div class="hero-bubble b1"></div>   <!-- Bolha grande, topo esquerdo -->
+        <div class="hero-bubble b2"></div>   <!-- Bolha pequena, meio esquerdo -->
+        <div class="hero-bubble b3"></div>   <!-- Bolha maior, topo direito -->
+        <div class="hero-bubble b4"></div>   <!-- Bolha mínima, rodapé direito -->
+        <div class="hero-bubble b5"></div>   <!-- Bolha média, centro esquerdo -->
+      </div> 
+      <!-- /hero-bg -->
+
+      <!-- ── CONTEÚDO DO HERO ───────────────────────────────────
+           Grid de 2 colunas: coluna de texto à esquerda | card visual à direita -->
+      <div class="container hero-content">
+
+        <!-- Coluna esquerda: todos os textos e botões de ação -->
+        <div class="hero-text">
+
+          <!-- Pílula decorativa acima do título (tag de destaque) -->
+          <span class="hero-badge" role="text">✦ Qualidade que você pode sentir</span>
+
+          <!-- Título principal (H1) – deve haver apenas um H1 por página (SEO e acessibilidade) -->
+          <h1 id="hero-title" class="hero-title">
+            Lavamos, Cuidamos<br/>e Entregamos com<br/>
+            <em>Qualidade</em> <!-- <em> é itálico semântico; aqui estilizado com azul claro via CSS -->
+          </h1>
+
+          <!-- Subtítulo descritivo que complementa o H1 -->
+          <p class="hero-sub">
+            Seu tempo vale mais. Deixe suas roupas com quem entende de limpeza e cuidado.
+          </p>
+
+          <!-- ── BOTÕES DE AÇÃO PRINCIPAIS ── -->
+          <div class="hero-actions">
+
+            <!-- CTA primário: rola suavemente até o formulário de contato -->
+            <a href="#contato" class="btn btn-primary btn-lg">
+              <!-- Ícone SVG de prancheta (clipboard) – decorativo, oculto de leitores de tela -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+              </svg>
+              Solicitar Orçamento
+            </a>
+
+            <!-- CTA secundário: abre WhatsApp em nova aba com mensagem pré-preenchida
+                 O texto da mensagem está codificado em URL encoding (%20 = espaço, etc.)
+                 target="_blank" abre em nova aba
+                 rel="noopener noreferrer" protege contra ataques de tabnapping -->
+            <a href="https://wa.me/5585998371212?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+               class="btn btn-outline btn-lg"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Falar no WhatsApp">
+              <!-- Ícone oficial do WhatsApp renderizado em SVG inline -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Falar no WhatsApp
+            </a>
+          </div>
+          <!-- /hero-actions -->
+
+          <!-- ── ESTATÍSTICAS DA EMPRESA ────────────────────────
+               role="list" e role="listitem" reforçam a semântica de lista para leitores de tela -->
+          <div class="hero-stats" role="list" aria-label="Números da empresa">
+
+            <!-- Estatística 1: total de clientes atendidos -->
+            <div class="stat" role="listitem">
+              <strong>+ 2.000</strong> <!-- Número em destaque -->
+              <span>Clientes</span>  <!-- Rótulo explicativo -->
+            </div>
+
+            <!-- Divisor visual vertical entre estatísticas (decorativo) -->
+            <div class="stat-divider" aria-hidden="true"></div>
+
+            <!-- Estatística 2: avaliação média dos clientes -->
+            <div class="stat" role="listitem">
+              <strong>5 ★</strong>
+              <span>Avaliação</span>
+            </div>
+
+            <!-- Divisor visual vertical --
+            <div class="stat-divider" aria-hidden="true"></div> -->
+
+            <!-- Estatística 3: prazo de entrega padrão --
+            <div class="stat" role="listitem">
+              <strong>48h</strong>
+              <span>Entrega</span>
+            </div> -->
+          </div>
+          <!-- /hero-stats -->
+
+        </div>
+        <!-- /hero-text -->
+
+        <!-- ── CARD VISUAL DECORATIVO DO HERO ────────────────────
+             Simula uma tela de acompanhamento de pedido (efeito glassmorphism)
+             aria-hidden="true": puramente decorativo, não transmite informação essencial -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-wrap"> <!-- Wrapper relativo para posicionar o card secundário -->
+
+            <!-- Card principal: progresso do pedido em tempo real (simulado) -->
+            <div class="hero-card">
+
+              <!-- Cabeçalho do card: ícone + título + subtítulo -->
+              <div class="hc-header">
+                <div class="hc-icon">🧺</div> <!-- Ícone de cesto de roupa -->
+                <div>
+                  <div class="hc-title">Pedido em andamento</div>
+                  <div class="hc-sub">Peças · Entrega</div>
+                </div>
+              </div>
+
+              <!-- Barra de progresso por etapas (estilo tracker de pedido) -->
+              <div class="hc-progress">
+
+                <!-- Etapa concluída: classe "done" aplica cor azul claro ao dot -->
+                <div class="hc-step done">
+                  <div class="hc-dot"></div> <!-- Indicador circular da etapa -->
+                  <span>Coletado</span>
+                </div>
+
+                <!-- Linha conectora entre etapas: "done" = concluída (azul claro) -->
+                <div class="hc-line done"></div>
+
+                <!-- Etapa concluída -->
+                <div class="hc-step done">
+                  <div class="hc-dot"></div>
+                  <span>Lavando</span>
+                </div>
+
+                <!-- Linha conectora em progresso (gradiente azul claro → transparente) -->
+                <div class="hc-line active"></div>
+
+                <!-- Etapa em andamento: classe "active" aplica dot branco com halo -->
+                <div class="hc-step active">
+                  <div class="hc-dot"></div>
+                  <span>Passando</span>
+                </div>
+
+                <!-- Linha conectora pendente (cinza transparente) -->
+                <div class="hc-line"></div>
+
+                <!-- Etapa pendente: sem classe especial, dot acinzentado -->
+                <div class="hc-step">
+                  <div class="hc-dot"></div>
+                  <span>Entrega</span>
+                </div>
+              </div>
+              <!-- /hc-progress -->
+
+            </div>
+            <!-- /hero-card -->
+
+            <!-- Card flutuante secundário: notificação de pedido pronto
+                 Posicionado absolutamente no canto inferior direito do wrapper -->
+            <div class="hero-card-2">
+              <div class="hc2-icon">✅</div> <!-- Ícone de confirmação -->
+              <div>
+                <strong>Roupas prontas!</strong>
+                <p>Saindo para entrega agora.</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- /hero-card-wrap -->
+        </div>
+        <!-- /hero-visual -->
+
+      </div>
+      <!-- /container hero-content -->
+
+      <!-- ── INDICADOR DE SCROLL ────────────────────────────────
+           Elemento visual fixo na parte inferior do hero incentivando o usuário a rolar
+           Animado via CSS (@keyframes scroll-line)
+           aria-hidden="true": puramente decorativo -->
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="scroll-line"></div> <!-- Linha vertical animada -->
+        <span>role abaixo</span>        <!-- Texto pequeno em maiúsculas -->
+      </div>
+
+    </section>
+    <!-- /SEÇÃO HERO -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 2 – SERVIÇOS
+         Exibe os serviços oferecidos em cards organizados em grid
+         id="servicos" é o destino do link "Serviços" no menu
+         ========================================================== -->
+    <section class="section services" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+
+        <!-- Cabeçalho centralizado da seção: tag + título H2 + descrição -->
+        <div class="section-header">
+          <span class="section-tag">O que fazemos</span>                              <!-- Pílula de tag acima do título -->
+          <h2 id="services-title" class="section-title">Nossos Serviços</h2><br>          <!-- Título H2 da seção -->
+          <p class="section-desc">Na correria do dia a dia, o seu tempo é um dos seus bens mais valiosos. 
+            Pensando nisso, oferecemos um serviço de lavanderia completo, seguro e eficiente, para que você possa 
+            dedicar seu tempo ao que realmente importa, enquanto nós cuidamos das suas roupas com excelência. </p><br>
+
+          <p class="section-desc">Utilizamos produtos de alta qualidade e técnicas de lavagem adequadas para cada tipo de tecido, 
+            preservando as cores, a maciez e a durabilidade das peças. Seja para roupas do dia a dia, roupas 
+            sociais, uniformes, roupas de cama, mesa e banho, edredons ou peças delicadas, cada item recebe um 
+            tratamento personalizado e criterioso.</p><br>
+
+          <p class="section-desc">Nossa equipe é treinada para identificar as necessidades específicas de cada peça, removendo manchas 
+            com segurança, eliminando odores e garantindo uma higienização profunda sem comprometer a qualidade 
+            dos tecidos. Além disso, realizamos processos de secagem e passadoria que devolvem suas roupas prontas
+            para o uso, com acabamento impecável.</p><br>
+
+          <p class="section-desc">Mais do que lavar roupas, entregamos praticidade, economia de tempo e tranquilidade. Nosso compromisso 
+            é oferecer um atendimento ágil, pontual e transparente, proporcionando uma experiência de confiança desde 
+            a coleta até a entrega.</p><br>
+            
+           <p class="section-desc">Deixe o trabalho pesado conosco. Você aproveita mais tempo para viver, e suas roupas recebem o 
+            cuidado profissional que merecem.</p> <br><br>
+            
+           <!-- Descrição -->
+
+          <p class="section-desc"><strong>Nossos serviços incluem:</strong></p>
+  
+        </div>
+
+        <!-- Grid de 3 colunas (auto-fit) que se adapta automaticamente ao tamanho da tela
+             role="list" informa leitores de tela que é uma lista de serviços -->
+        <div class="services-grid" role="list">
+
+          <!-- ── Card: Lavagem de Roupas ── -->
+          <!-- <article> é o elemento semântico correto para conteúdo independente e reutilizável -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">👔</div> -- Ícone emoji decorativo -->
+            <h3>Lavagem de Roupas</h3>                        <!-- Título do serviço -->
+            <p>Lavamos roupas do dia a dia com produtos de alta qualidade, preservando tecidos e cores.</p>
+          </article>
+
+          <!-- ── Card: Lavagem de Edredons ── -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">🛏️</div> -->
+            <h3>Lavagem de Edredons</h3>
+            <p>Higienização completa de edredons, cobertores e almofadas com secagem eficiente.</p>
+          </article>
+
+          <!-- ── Card: Roupas Delicadas ── -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">👗</div> -->
+            <h3>Roupas Delicadas</h3>
+            <p>Tratamento especializado para seda, renda e tecidos delicados com máximo cuidado.</p>
+          </article>
+
+          <!-- ── Card: Higienização de Calçados ── -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">👞</div> -->
+            <h3>Higienização de Calçados</h3>
+            <p>Limpeza profunda de tênis, sapatos e botas devolvendo o brilho original às suas peças.</p>
+          </article>
+
+          <!-- ── Card: Hotéis e Empresas ── -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">🏨</div> -->
+            <h3>Hotéis e Empresas</h3>
+            <p>Soluções completas de lavanderia para hotelaria e empresas com volume e prazo garantidos.</p>
+          </article>
+
+          <!-- ── Card: Passadoria Profissional ── -->
+          <article class="service-card" role="listitem">
+            <!--<div class="sc-icon" aria-hidden="true">🧺</div> -->
+            <h3>Passadoria Profissional</h3>
+            <p>Passamos suas roupas com acabamento perfeito, prontas para usar ou guardar.</p>
+          </article>
+
+        </div>
+        <!-- /services-grid -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO SERVIÇOS -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 3 – DIFERENCIAIS
+         Destaca os pontos que tornam a LAVille única
+         Layout de 2 colunas: lista de diferenciais | card visual animado
+         ========================================================== -->
+    <section class="section diferenciais" id="diferenciais" aria-labelledby="diff-title">
+      <div class="container">
+
+        <!-- Grid interno de 2 colunas definido no CSS -->
+        <div class="diff-inner">
+
+          <!-- Coluna de texto: tag + título + descrição + lista -->
+          <div class="diff-text">
+            <span class="section-tag">Por que nos escolher</span>
+            <h2 id="diff-title" class="section-title">Nossos Diferenciais</h2>
+            <p class="section-desc">Mais do que lavar roupas – entregamos tranquilidade.</p>
+
+            <!-- Lista de 6 diferenciais em grid de 2 colunas -->
+            <ul class="diff-list" role="list">
+
+              <!-- ── Diferencial 1: Coleta e entrega ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span> <!-- Ícone decorativo -->
+                <div>
+                  <strong>Coleta e entrega</strong>
+                  <p>Buscamos e levamos sem custo adicional na área de atendimento.</p>
+                </div>
+              </li>
+
+              <!-- ── Diferencial 2: Atendimento rápido ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span>
+                <div>
+                  <strong>Atendimento rápido</strong>
+                  <p>Prazo de entrega em até 24h para pedidos comuns.</p>
+                </div>
+              </li>
+
+              <!-- ── Diferencial 3: Sustentabilidade ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span>
+                <div>
+                  <strong>Processo sustentável</strong>
+                  <p>Usamos produtos biodegradáveis e economia de água.</p>
+                </div>
+              </li>
+
+              <!-- ── Diferencial 4: Produtos premium ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span>
+                <div>
+                  <strong>Produtos premium</strong>
+                  <p>Detergentes e amaciantes de alta qualidade e suavidade.</p>
+                </div>
+              </li>
+
+              <!-- ── Diferencial 5: Equipe especializada ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span>
+                <div>
+                  <strong>Equipe especializada</strong>
+                  <p>Profissionais treinados e comprometidos com sua satisfação.</p>
+                </div>
+              </li>
+
+              <!-- ── Diferencial 6: Garantia de satisfação ── -->
+              <li role="listitem">
+                <span class="diff-icon" aria-hidden="true">💠</span>
+                <div>
+                  <strong>Garantia de satisfação</strong>
+                  <p>Não ficou satisfeito? Refazemos sem custo adicional.</p>
+                </div>
+              </li>
+
+            </ul>
+            <!-- /diff-list -->
+          </div>
+          <!-- /diff-text -->
+
+          <!-- ── Elemento visual decorativo (card empilhado com badges flutuantes)
+               aria-hidden="true": puramente estético, sem conteúdo informativo -->
+          <div class="diff-visual" aria-hidden="true">
+            <div class="diff-card-stack"> <!-- Container relativo para posicionamento dos badges -->
+
+              <!-- Badge posicionado no canto superior esquerdo do stack -->
+              <div class="diff-badge badge-tl">🟢 100% Seguro</div>
+
+              <!-- Card central com gradiente azul e animação de flutuação suave -->
+              <div class="diff-main-card">
+                <div class="dmc-icon">🫧</div> <!-- Ícone de bolhas -->
+                <div class="dmc-text">
+                  <strong>Limpeza Perfeita</strong>
+                  <p>Cada peça tratada<br/>com carinho e tecnologia</p>
+                </div>
+                <!-- Estrelas douradas de avaliação dentro do card visual -->
+                <div class="dmc-rating">★★★★★</div>
+              </div>
+
+              <!-- Badge posicionado no canto inferior direito do stack -->
+              <div class="diff-badge badge-br">♻ Eco-friendly</div>
+
+            </div>
+          </div>
+          <!-- /diff-visual -->
+
+        </div>
+        <!-- /diff-inner -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO DIFERENCIAIS -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 4 – COMO FUNCIONA
+         Timeline horizontal com as 4 etapas do processo
+         Cada etapa é animada ao entrar no viewport (via JS + CSS)
+         ========================================================== -->
+    <section class="section como-funciona" id="como-funciona" aria-labelledby="steps-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Simples assim</span>
+          <h2 id="steps-title" class="section-title">Como Funciona</h2>
+          <p class="section-desc">Em 4 etapas simples, suas roupas voltam impecáveis.</p>
+        </div>
+
+        <!-- Container da timeline horizontal; em mobile vira coluna (via CSS media query)
+             role="list" para semântica de sequência de passos -->
+        <div class="steps-timeline" role="list">
+
+          <!-- ── Etapa 1: Solicitar pelo WhatsApp ── -->
+          <!-- Começa invisível (opacity:0); a classe "visible" é adicionada pelo JS ao rolar -->
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Etapa 1">1</div> <!-- Numeração circular -->
+            <div class="step-icon" aria-hidden="true">💬</div>  <!-- Ícone decorativo -->
+            <h3>Solicite pelo WhatsApp</h3>
+            <p>Entre em contato e nos diga o que precisa lavar. Atendemos rapidamente!</p>
+          </div>
+
+          <!-- Conector SVG entre etapas (linha curva tracejada em azul claro)
+               aria-hidden="true": puramente decorativo -->
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 60 12" fill="none">
+              <!-- Curva de bezier quadrática representando o caminho entre os passos -->
+              <path d="M0 6 Q30 0 60 6" stroke="#4FC3F7" stroke-width="2" stroke-dasharray="5 3"/>
+            </svg>
+          </div>
+
+          <!-- ── Etapa 2: Coleta ── -->
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Etapa 2">2</div>
+            <div class="step-icon" aria-hidden="true">🚗</div>
+            <h3>Coletamos suas roupas</h3>
+            <p>Passamos no seu endereço no horário combinado para retirar as peças.</p>
+          </div>
+
+          <!-- Conector visual entre etapas 2 e 3 -->
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 60 12" fill="none">
+              <path d="M0 6 Q30 0 60 6" stroke="#4FC3F7" stroke-width="2" stroke-dasharray="5 3"/>
+            </svg>
+          </div>
+
+          <!-- ── Etapa 3: Lavagem ── -->
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Etapa 3">3</div>
+            <div class="step-icon" aria-hidden="true">🫧</div>
+            <h3>Lavamos e higienizamos</h3>
+            <p>Processo completo de lavagem, secagem e passadoria com qualidade garantida.</p>
+          </div>
+
+          <!-- Conector visual entre etapas 3 e 4 -->
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 60 12" fill="none">
+              <path d="M0 6 Q30 0 60 6" stroke="#4FC3F7" stroke-width="2" stroke-dasharray="5 3"/>
+            </svg>
+          </div>
+
+          <!-- ── Etapa 4: Entrega ── -->
+          <div class="step" role="listitem">
+            <div class="step-num" aria-label="Etapa 4">4</div>
+            <div class="step-icon" aria-hidden="true">📦</div>
+            <h3>Entregamos em sua casa</h3>
+            <p>Suas roupas embaladas e impecáveis chegam até você no prazo combinado.</p>
+          </div>
+
+        </div>
+        <!-- /steps-timeline -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO COMO FUNCIONA -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 5 – TABELA DE PREÇOS
+         Exibe preços iniciais por tipo de peça em tabela semântica
+         ========================================================== -->
+
+    <!-- /SEÇÃO TABELA DE PREÇOS -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 6 – PLANOS MENSAIS
+         Cards de assinatura em 3 colunas; o plano Premium é destacado
+         id="planos" é o destino do link "Planos" no menu
+         ========================================================== -->
+    <section class="section planos" id="planos" aria-labelledby="planos-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Assine e economize</span>
+          <h2 id="planos-title" class="section-title">Planos Mensais</h2>
+          <p class="section-desc">Escolha o plano ideal para o seu estilo de vida.</p>
+        </div>
+
+        <!-- Grid de 3 colunas iguais para os cards de plano -->
+        <div class="planos-grid">
+
+          <!-- ── Card: Plano Básico ── -->
+          <article class="plano-card" aria-label="Plano Básico">
+            <div class="plano-header"> <!-- Linha com nome do plano e ícone -->
+              <div class="plano-tag">Básico</div>
+              <!--<div class="plano-icon" aria-hidden="true">🧺</div>-->
+            </div>
+            <!-- Lista de benefícios do plano -->
+            <ul class="plano-features" role="list">
+              <li role="listitem"><span aria-hidden="true">✅</span> 20 peças/mês</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Coleta e entrega</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Suporte WhatsApp</li>
+            </ul>
+            <!-- Botão que abre WhatsApp com mensagem específica do plano Básico -->
+            <a href="https://wa.me/5585998371212?text=Ol%C3%A1%2C%20quero%20assinar%20o%20Plano%20B%C3%A1sico."
+               class="btn btn-outline"
+               target="_blank"
+               rel="noopener noreferrer">Assinar Plano</a>
+          </article>
+
+          <!-- ── Card: Plano Premium (destaque) ──
+               A classe "plano-featured" aplica fundo azul escuro e escala ligeiramente maior
+               O badge "Mais Popular" é posicionado absolutamente acima do card (CSS) -->
+          <article class="plano-card plano-featured" aria-label="Plano Premium - Mais popular">
+            <!-- Badge flutuante acima do card -->
+            <div class="plano-popular" aria-label="Mais popular">Mais Popular</div>
+            <div class="plano-header">
+              <div class="plano-tag">Premium</div>
+              <!--<div class="plano-icon" aria-hidden="true">⭐</div>-->
+            </div>
+            <ul class="plano-features" role="list">
+              <li role="listitem"><span aria-hidden="true">✅</span> 50 peças/mês</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Coleta prioritária</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Entrega expressa</li>
+            </ul>
+            <!-- Botão primário com cores invertidas no card azul escuro -->
+            <a href="https://wa.me/5585998371212?text=Ol%C3%A1%2C%20quero%20assinar%20o%20Plano%20Premium."
+               class="btn btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">Assinar Plano</a>
+          </article>
+
+          <!-- ── Card: Plano Empresarial ── -->
+          <article class="plano-card" aria-label="Plano Empresarial">
+            <div class="plano-header">
+              <div class="plano-tag">Empresarial</div>
+              <!--<div class="plano-icon" aria-hidden="true">🏢</div>-->
+            </div>
+            <ul class="plano-features" role="list">
+              <li role="listitem"><span aria-hidden="true">✅</span> Personalizado</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Para empresas e hotéis</li>
+              <li role="listitem"><span aria-hidden="true">✅</span> Contrato dedicado</li>
+            </ul>
+            <a href="https://wa.me/5585998371212?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Plano%20Empresarial."
+               class="btn btn-outline"
+               target="_blank"
+               rel="noopener noreferrer">Assinar Plano</a>
+          </article>
+
+        </div>
+        <!-- /planos-grid -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO PLANOS -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 7 – SOBRE NÓS
+         Apresenta a empresa com texto institucional e estatísticas
+         Layout de 2 colunas: visual à esquerda | texto à direita
+         id="sobre" é o destino do link "Sobre Nós" no menu
+         ========================================================== -->
+    <section class="section sobre" id="sobre" aria-labelledby="sobre-title">
+
+      <!-- sobre-inner usa grid de 2 colunas definido no CSS -->
+      <div class="container sobre-inner">
+
+        <!-- ── Coluna visual: bloco colorido com card sobreposicionado ──
+             aria-hidden="true": puramente decorativo -->
+        <div class="sobre-visual" aria-hidden="true">
+          <div class="sobre-img-wrap"> <!-- Wrapper com position:relative para o card flutuante -->
+
+            <!-- Bloco de fundo com gradiente azul (substitua por <img> para foto real da equipe) -->
+            <div class="sobre-img-bg"></div>
+
+            <!-- Mini-card azul no canto inferior direito com informação de experiência -->
+            <div class="sobre-img-card">
+              <div class="sic-icon">🫧</div>  <!-- Ícone de bolhas -->
+              <strong>+5 anos</strong>         <!-- Número de destaque -->
+              <span>de experiência</span>      <!-- Rótulo explicativo -->
+            </div>
+          </div>
+        </div>
+        <!-- /sobre-visual -->
+
+        <!-- ── Coluna de texto institucional ── -->
+        <div class="sobre-text">
+          <span class="section-tag">Nossa história</span>
+          <h2 id="sobre-title" class="section-title">Quem Somos</h2>
+
+          <!-- Parágrafo 1: missão e diferenciais da empresa -->
+          <p>
+            A <strong>LAVille Lavanderia Blue</strong> nasceu com a missão de oferecer praticidade,
+            economia de tempo e excelência em cuidados têxteis. Trabalhamos com tecnologia moderna
+            e processos rigorosos de higienização para garantir a satisfação de nossos clientes.
+          </p>
+
+          <!-- Parágrafo 2: valores e proposta de parceria com o cliente -->
+          <p>
+            Acreditamos que cada peça de roupa conta uma história, e é por isso que a tratamos com
+            o mesmo cuidado que você teria. Somos mais que uma lavanderia – somos parceiros do seu dia a dia.
+          </p>
+
+          <!-- ── Estatísticas numéricas da empresa ── -->
+          <div class="sobre-stats" role="list">
+            <div class="ss-item" role="listitem">
+              <strong>2.000+</strong>
+              <span>Clientes satisfeitos</span>
+            </div>
+            <div class="ss-item" role="listitem">
+              <strong>50.000+</strong>
+              <span>Peças lavadas</span>
+            </div>
+            <div class="ss-item" role="listitem">
+              <strong>5 ★</strong>
+              <span>Avaliação média</span>
+            </div>
+          </div>
+          <!-- /sobre-stats -->
+
+        </div>
+        <!-- /sobre-text -->
+
+      </div>
+      <!-- /container sobre-inner -->
+
+    </section>
+    <!-- /SEÇÃO SOBRE -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 8 – DEPOIMENTOS
+         Carrossel horizontal de avaliações de clientes
+         Suporta: clique nos botões, dots de navegação, swipe touch e drag mouse
+         O JavaScript controla o movimento via transform: translateX
+         ========================================================== -->
+
+    <!-- /SEÇÃO DEPOIMENTOS -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 9 – FAQ (Perguntas Frequentes)
+         Acordeão expansível: apenas uma resposta aberta por vez
+         Totalmente acessível via teclado e leitores de tela
+         ========================================================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Dúvidas frequentes</span>
+          <h2 id="faq-title" class="section-title">FAQ</h2>
+        </div>
+
+        <!-- Lista de perguntas e respostas -->
+        <div class="faq-list" role="list">
+
+          <!-- ── Item FAQ 1: Prazo de entrega ── -->
+          <div class="faq-item" role="listitem">
+            <!-- Botão que expande/colapsa; o JS alterna aria-expanded entre "true" e "false"
+                 aria-controls="faq-a1" associa o botão à resposta que ele controla -->
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a1">
+              <span>Qual o prazo de entrega?</span>
+              <!-- Seta que rotaciona 180° quando o item está aberto (via CSS + aria-expanded) -->
+              <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <!-- Resposta oculta por padrão via atributo "hidden"
+                 O JS remove/adiciona o atributo hidden ao clicar no botão
+                 role="region" e id associam esta div ao botão que a controla -->
+            <div class="faq-a" id="faq-a1" role="region" hidden>
+              <p>Nosso prazo padrão é de 24 a 48 horas após a coleta. Para pedidos expressos, entregamos em até 12 horas (consulte disponibilidade).</p>
+            </div>
+          </div>
+
+          <!-- ── Item FAQ 2: Coleta ── -->
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a2">
+              <span>Vocês fazem coleta?</span>
+              <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-a2" role="region" hidden>
+              <p>Sim! Fazemos coleta e entrega em domicílio dentro da nossa área de atendimento. Entre em contato para verificar se atendemos seu bairro.</p>
+            </div>
+          </div>
+
+          <!-- ── Item FAQ 3: Pagamento ── -->
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a3">
+              <span>Como funciona o pagamento?</span>
+              <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-a3" role="region" hidden>
+              <p>Aceitamos Pix, dinheiro, cartão de débito e crédito. O pagamento é realizado na entrega ou via link após confirmação do pedido.</p>
+            </div>
+          </div>
+
+          <!-- ── Item FAQ 4: Atendimento empresarial ── -->
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a4">
+              <span>Atendem empresas?</span>
+              <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-a4" role="region" hidden>
+              <p>Sim! Temos um plano empresarial personalizado para hotéis, restaurantes e empresas. Oferecemos contratos com condições especiais e atendimento dedicado.</p>
+            </div>
+          </div>
+
+          <!-- ── Item FAQ 5: Bairros atendidos ── -->
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq-a5">
+              <span>Quais bairros atendem?</span>
+              <svg class="faq-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="faq-a" id="faq-a5" role="region" hidden>
+              <p>Atendemos os principais bairros da cidade. Entre em contato via WhatsApp informando seu CEP para confirmarmos a disponibilidade na sua região.</p>
+            </div>
+          </div>
+
+        </div>
+        <!-- /faq-list -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO FAQ -->
+
+
+    <!-- ==========================================================
+         SEÇÃO 10 – CONTATO
+         Formulário de solicitação + bloco de informações de contato
+         Layout de 2 colunas: formulário (maior) | informações (menor)
+         id="contato" é o destino de todos os CTAs "Solicitar Orçamento"
+         ========================================================== -->
+    <section class="section contato" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Fale conosco</span>
+          <h2 id="contato-title" class="section-title">Entre em Contato</h2>
+          <p class="section-desc">Preencha o formulário e entraremos em contato em breve.</p>
+        </div>
+
+        <!-- Grid de 2 colunas: formulário (1.3fr) | info (1fr) -->
+        <div class="contato-inner">
+
+          <!-- ── FORMULÁRIO DE CONTATO ──────────────────────────
+               novalidate: desativa a validação padrão do browser; usamos nossa própria no JS
+               id="contato-form": referenciado pelo JavaScript para capturar o submit
+               aria-label: descreve o formulário para tecnologias assistivas -->
+          <form class="contato-form" id="contato-form" novalidate aria-label="Formulário de contato">
+
+            <!-- ── Linha dupla: Nome + Telefone lado a lado (grid de 2 colunas) ── -->
+            <div class="form-row">
+
+              <!-- Campo Nome -->
+              <div class="form-group">
+                <!-- for="nome" conecta o label ao input pelo id – essencial para acessibilidade -->
+                <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                <!-- type="text": campo de texto simples
+                     required: torna o campo obrigatório (nossa validação JS verifica isso)
+                     autocomplete="name": sugere o nome salvo no browser
+                     aria-required="true": informa leitores de tela que é obrigatório -->
+                <input type="text" id="nome" name="nome" placeholder="Seu nome"
+                       required autocomplete="name" aria-required="true" />
+              </div>
+
+              <!-- Campo Telefone -->
+              <div class="form-group">
+                <label for="telefone">Telefone <span aria-hidden="true">*</span></label>
+                <!-- type="tel": exibe teclado numérico em dispositivos móveis
+                     O JS aplica máscara automática no formato (00) 00000-0000 -->
+                <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000"
+                       required autocomplete="tel" aria-required="true" />
+              </div>
+            </div>
+            <!-- /form-row -->
+
+            <!-- Campo E-mail (largura completa) -->
+            <div class="form-group">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <!-- type="email": valida formato de e-mail e abre teclado com @ em mobile -->
+              <input type="email" id="email" name="email" placeholder="seu@email.com"
+                     required autocomplete="email" aria-required="true" />
+            </div>
+
+            <!-- Campo Serviço (seleção) -->
+            <div class="form-group">
+              <label for="servico">Serviço desejado</label>
+              <!-- <select>: caixa de seleção com opções predefinidas; não é required -->
+              <select id="servico" name="servico" aria-required="false">
+                <option value="">Selecione um serviço</option>    <!-- Opção placeholder -->
+                <option value="lavagem">Lavagem de Roupas</option>
+                <option value="edredon">Lavagem de Edredons</option>
+                <option value="delicadas">Roupas Delicadas</option>
+                <option value="calcados">Higienização de Calçados</option>
+                <option value="empresa">Hotéis e Empresas</option>
+                <option value="passadoria">Passadoria Profissional</option>
+              </select>
+            </div>
+
+            <!-- Campo Mensagem livre -->
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <!-- <textarea>: campo multilinha; rows="4" define a altura inicial visível
+                   resize: vertical permite ao usuário aumentar a altura manualmente -->
+              <textarea id="mensagem" name="mensagem" rows="4"
+                        placeholder="Conte-nos mais sobre o que precisa..."></textarea>
+            </div>
+
+            <!-- Botão de envio: type="submit" dispara o evento submit do formulário
+                 btn-full: ocupa 100% da largura disponível -->
+            <button type="submit" class="btn btn-primary btn-lg btn-full">
+              <!-- Ícone SVG de avião de papel (enviar mensagem) -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              Enviar Solicitação
+            </button>
+
+            <!-- Mensagem de feedback pós-envio
+                 hidden: invisível por padrão; o JS remove este atributo após envio bem-sucedido
+                 role="alert" + aria-live="polite": anuncia automaticamente para leitores de tela
+                 quando o conteúdo do elemento muda -->
+            <div class="form-success" id="form-success" role="alert" aria-live="polite" hidden>
+              ✅ Mensagem enviada! Entraremos em contato em breve.
+            </div>
+
+          </form>
+          <!-- /contato-form -->
+
+          <!-- ── BLOCO DE INFORMAÇÕES DE CONTATO ── -->
+          <div class="contato-info">
+
+            <!-- Bloco: Endereço físico -->
+            <div class="ci-block">
+              <div class="ci-icon" aria-hidden="true">📍</div>
+              <div>
+                <strong>Endereço</strong>
+                <!-- Substitua pelo endereço real da lavanderia -->
+                <p>Avenida Oliveira Paiva, 1964 – Cidade dos Funcionários<br/>Fortaleza, CE – CEP 60822-130</p>
+              </div>
+            </div>
+
+            <!-- Bloco: Número de telefone fixo
+                 href="tel:" permite discagem direta ao clicar em dispositivos móveis -->
+            <div class="ci-block">
+              <div class="ci-icon" aria-hidden="true">📞</div>
+              <div>
+                <strong>Telefone</strong>
+                <p><a href="tel:+5585998371212">(85) 99837-1212</a></p>
+              </div>
+            </div>
+
+            <!-- Bloco: WhatsApp
+                 Abre o app do WhatsApp diretamente no número indicado -->
+            <div class="ci-block">
+              <div class="ci-icon" aria-hidden="true">💬</div>
+              <div>
+                <strong>WhatsApp</strong>
+                <p><a href="https://wa.me/5585998371212" target="_blank" rel="noopener noreferrer">(85) 99837-1212</a></p>
+              </div>
+            </div>
+
+            <!-- Bloco: E-mail
+                 href="mailto:" abre o cliente de e-mail padrão do usuário -->
+            <div class="ci-block">
+              <div class="ci-icon" aria-hidden="true">✉️</div>
+              <div>
+                <strong>E-mail</strong>
+                <p><a href="mailto:lavanderialaville@gmail.com">lavanderialaville@gmail.com</a></p>
+              </div>
+            </div>
+
+            <!-- Bloco: Horário de funcionamento -->
+            <div class="ci-block">
+              <div class="ci-icon" aria-hidden="true">🕐</div>
+              <div>
+                <strong>Horário</strong>
+                <p>Seg – Sex: 8h às 17h<br/>Sáb: 8h às 12h</p>
+              </div>
+            </div>
+
+            <!-- ── MAPA DO GOOGLE (iframe incorporado) ──
+                 Para usar seu endereço real:
+                 1. Acesse maps.google.com e localize o endereço
+                 2. Clique em Compartilhar > Incorporar um mapa
+                 3. Copie o link do src e substitua abaixo
+                 loading="lazy": o mapa só carrega quando o usuário rola até ele (performance)
+                 title: descrição obrigatória para acessibilidade em iframes -->
+            <div class="ci-map" aria-label="Localização no mapa">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.063225282931!2d-38.49120752549693!3d-3.7963911435208093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c74f7c3f2e22d1%3A0xb9412f64077e5b7f!2sAv.%20Oliveira%20Paiva%2C%201964%20-%20Cidade%20dos%20Funcion%C3%A1rios%2C%20Fortaleza%20-%20CE%2C%2060822-130!5e0!3m2!1spt-BR!2sbr!4v1785462521872!5m2!1spt-BR!2sbr"
+                width="100%"
+                height="200"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Localização LAVille Lavanderia Blue no Google Maps"
+              ></iframe>
+            </div>
+
+          </div>
+          <!-- /contato-info -->
+
+        </div>
+        <!-- /contato-inner -->
+
+      </div>
+    </section>
+    <!-- /SEÇÃO CONTATO -->
+
+  </main>
+  <!-- /MAIN -->
+
+
+  <!-- ============================================================
+       FOOTER – Rodapé com informações institucionais
+       role="contentinfo" é o landmark ARIA padrão para o rodapé principal
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+
+    <!-- Grid de 3 colunas: Marca | Links | Contato -->
+    <div class="container footer-inner">
+
+      <!-- ── Coluna 1: Logo + Tagline + Redes Sociais ── -->
+      <div class="footer-brand">
+
+        <!-- Logo repetida no rodapé para reforço da identidade visual -->
+        <a href="#inicio" class="logo" aria-label="LAVille Lavanderia Blue">
+          <!--<div class="logo-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="17" stroke="#4FC3F7" stroke-width="2"/>
+              <circle cx="18" cy="18" r="10" stroke="#4FC3F7" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="18" cy="18" r="4" fill="#4FC3F7"/>
+              <path d="M8 18 Q13 12 18 18 Q23 24 28 18" stroke="#4FC3F7" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div> -->
+          <div class="logo-text">
+            <span class="logo-name">LAVille</span>
+            <span class="logo-sub">Lavanderia Blue</span>
+          </div>
+        </a> 
+
+        <!-- Tagline curta da empresa no rodapé -->
+        <p>Qualidade, cuidado e praticidade para o seu dia a dia.</p>
+
+        <!-- Ícones circulares das redes sociais com hover colorido -->
+        <div class="footer-social" role="list" aria-label="Redes sociais">
+
+          <!-- Link Instagram: substitua href="#" pelo URL real do perfil -->
+          <a href="https://www.instagram.com/laville.lavanderia?igsh=ZjIzZ21jcHl5Zjhv" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" role="listitem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+
+          <!-- Link Facebook: substitua href="#" pelo URL real da página -->
+          <a href="#" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook" role="listitem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+
+          <!-- Link WhatsApp: leva ao número de contato da empresa -->
+          <a href="https://wa.me/5585998371212" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" role="listitem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>
+
+        </div>
+        <!-- /footer-social -->
+
+      </div>
+      <!-- /footer-brand -->
+
+      <!-- ── Coluna 2: Links de navegação rápida ──
+           aria-label diferencia esta nav da nav principal do header -->
+      <nav class="footer-nav" aria-label="Links rápidos do rodapé">
+        <h3>Links Rápidos</h3>
+        <ul role="list">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <!--<li><a href="#planos">Planos</a></li>-->
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <!--<li><a href="#depoimentos">Depoimentos</a></li>-->
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- ── Coluna 3: Informações de contato resumidas ── -->
+      <div class="footer-contact">
+        <h3>Contato</h3>
+        <!-- <address> é o elemento semântico HTML5 para informações de contato -->
+        <address>
+          <p>📍 Avenida Oliveira Paiva, 1964 – Cidade dos Funcionários</p>
+          <p>📞 <a href="tel:+5585998371212">(85) 99837-1212</a></p>
+          <p>💬 <a href="https://wa.me/5585998371212" target="_blank" rel="noopener noreferrer">(85) 99837-1212</a></p>
+          <p>✉️ <a href="mailto:lavanderialaville@gmail.com">lavanderialaville@gmail.com</a></p>
+        </address>
+      </div>
+
+    </div>
+    <!-- /container footer-inner -->
+
+    <!-- Faixa inferior do rodapé: copyright com ano dinâmico -->
+    <div class="footer-bottom">
+      <div class="container">
+        <!-- O ano é inserido automaticamente pelo JavaScript (id="year")
+             Isso evita precisar atualizar manualmente o ano todo ano -->
+        <p>&copy; <span id="year"></span> LAVille Lavanderia Blue. Todos os direitos reservados.</p>
+      </div>
+    </div>
+
+  </footer>
+  <!-- /FOOTER -->
+
+
+  <!-- ============================================================
+       BOTÃO FLUTUANTE DO WHATSAPP
+       Fixo no canto inferior direito em todas as posições de scroll
+       A mensagem pré-preenchida está em URL encoding no href
+       Contém animação de pulso CSS (::before) para chamar atenção
+       ============================================================ -->
+  <a
+    href="https://wa.me/5585998371212?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+  >
+    <!-- Ícone do WhatsApp em SVG (28px, maior que os demais) -->
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <!-- Tooltip exibida à esquerda do botão ao passar o mouse (CSS hover) -->
+    <span class="whatsapp-tooltip">Falar no WhatsApp</span>
+  </a>
+
+
+  <!-- ============================================================
+       BOTÃO VOLTAR AO TOPO
+       Aparece somente após rolar 400px (controlado pelo JavaScript)
+       hidden: oculto por padrão; classe "visible" adicionada/removida pelo JS
+       ============================================================ -->
+  <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" hidden>
+    <!-- Seta apontando para cima em SVG -->
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+
+  <!-- Importa o script principal no final do body:
+       Todos os elementos do DOM já foram carregados ao chegar aqui,
+       então o JS pode acessá-los sem precisar de DOMContentLoaded -->
+  <script src="script.js"></script>
+
+</body>
+</html>

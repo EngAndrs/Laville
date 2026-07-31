@@ -1,0 +1,1663 @@
+/* ================================================================
+   LAVille Lavanderia Blue – style.css
+   ----------------------------------------------------------------
+   Paleta de cores oficial:
+     Azul Claro  → #4FC3F7   (destaques, ícones, elementos sutis)
+     Azul Marinho → #0D47A1  (cor principal, botões, cabeçalhos)
+     Branco       → #FFFFFF  (fundos de cards e seções)
+     Cinza Claro  → #F5F5F5  (fundos de seções alternadas)
+     Cinza Escuro → #616161  (textos secundários e descritivos)
+   ----------------------------------------------------------------
+   Fontes importadas (Google Fonts):
+     Playfair Display → títulos elegantes e serifados
+     DM Sans          → corpo do texto, limpo e moderno
+   ================================================================ */
+
+
+/* ================================================================
+   1. RESET & BASE
+   Normaliza o comportamento padrão dos navegadores para garantir
+   consistência visual em todos os devices e browsers
+   ================================================================ */
+
+/* Aplica box-sizing: border-box em todos os elementos:
+   padding e border são incluídos na largura/altura declarada,
+   evitando cálculos inesperados de layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;   /* Remove margens padrão de todos os elementos */
+  padding: 0;  /* Remove paddings padrão de todos os elementos */
+}
+
+html {
+  scroll-behavior: smooth; /* Rola suavemente ao clicar em links âncora (#secao) */
+  font-size: 16px;          /* Base para unidades rem (1rem = 16px) */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif; /* Fonte principal do texto corrido */
+  color: #333;                         /* Cor de texto padrão (quase preto) */
+  background: #fff;                    /* Fundo branco global */
+  overflow-x: hidden;                  /* Impede barra de rolagem horizontal indesejada */
+  -webkit-font-smoothing: antialiased; /* Suaviza fontes no macOS/iOS (webkit) */
+}
+
+/* Imagens nunca ultrapassam o container pai; display:block remove espaço extra abaixo */
+img { max-width: 100%; display: block; }
+
+a {
+  color: inherit;         /* Herda a cor do elemento pai (evita links azuis padrão do browser) */
+  text-decoration: none;  /* Remove sublinhado padrão dos links */
+  transition: color .2s;  /* Transição suave de cor no hover */
+}
+
+/* Remove os marcadores padrão de listas (bullets/números) */
+ul { list-style: none; }
+
+button {
+  cursor: pointer;         /* Exibe cursor de mão ao passar sobre botões */
+  font-family: inherit;    /* Herda a fonte do body (browsers definem fonte própria para button) */
+}
+
+
+/* ================================================================
+   2. VARIÁVEIS CSS (Custom Properties)
+   Centralizadas no :root para fácil manutenção e consistência.
+   Para alterar uma cor ou sombra em todo o site, mude apenas aqui.
+   ================================================================ */
+:root {
+  /* ── Paleta de cores ── */
+  --blue-light: #4FC3F7;  /* Azul claro: destaques, ícones, bordas sutis */
+  --blue-main:  #0D47A1;  /* Azul marinho: cor principal, botões primários */
+  --blue-mid:   #1565C0;  /* Azul intermediário: hover de botões primários */
+  --blue-soft:  #E3F2FD;  /* Azul suavíssimo: fundos de badges e inputs */
+
+  /* ── Cores neutras ── */
+  --white:      #FFFFFF;  /* Branco puro: fundos de cards e seções */
+  --gray-light: #F5F5F5;  /* Cinza claro: fundo de seções alternadas */
+  --gray-dark:  #616161;  /* Cinza escuro: texto secundário/descritivo */
+  --text:       #1a1a2e;  /* Quase preto (azul escuríssimo): textos principais */
+
+  /* ── Bordas arredondadas ── */
+  --radius:    16px; /* Raio padrão para cards grandes */
+  --radius-sm: 10px; /* Raio menor para inputs, FAQs e mini-cards */
+
+  /* ── Sombras ── */
+  --shadow:    0 4px 24px rgba(13,71,161,.10);  /* Sombra suave para cards em repouso */
+  --shadow-lg: 0 12px 48px rgba(13,71,161,.18); /* Sombra mais intensa para hover e cards flutuantes */
+
+  /* ── Transição padrão ──
+     cubic-bezier(.4,0,.2,1) é a curva "ease-in-out" do Material Design */
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+
+/* ================================================================
+   3. CONTAINER
+   Wrapper centralizado com largura máxima e padding lateral.
+   Usado em todas as seções para alinhar o conteúdo.
+   ================================================================ */
+.container {
+  max-width: 1180px; /* Largura máxima do conteúdo (desktop large) */
+  margin: 0 auto;    /* Centraliza horizontalmente */
+  padding: 0 24px;   /* Espaçamento lateral para evitar conteúdo colado nas bordas */
+}
+
+
+/* ================================================================
+   4. TIPOGRAFIA GLOBAL (títulos e descrições reutilizáveis)
+   Classes compartilhadas por todas as seções do site
+   ================================================================ */
+
+/* Pílula/badge acima dos títulos de seção (ex: "O que fazemos") */
+.section-tag {
+  display: inline-block;   /* Permite padding sem ocupar linha inteira */
+  font-size: .75rem;        /* Texto pequeno */
+  font-weight: 600;         /* Semi-negrito */
+  letter-spacing: .15em;   /* Espaçamento entre letras (efeito maiúscula) */
+  text-transform: uppercase;/* Converte para maiúsculas */
+  color: var(--blue-main);  /* Azul marinho */
+  background: var(--blue-soft); /* Fundo azul suavíssimo */
+  padding: 4px 14px;        /* Espaço interno horizontal generoso */
+  border-radius: 99px;      /* Formato de pílula (valor alto = semicírculo) */
+  margin-bottom: 12px;      /* Espaço abaixo antes do título */
+}
+
+/* Títulos H2 de seção: fonte serifada, tamanho responsivo com clamp() */
+.section-title {
+  font-family: 'Playfair Display', serif; /* Fonte elegante serifada */
+  /* clamp(mínimo, preferido, máximo): garante tamanho legível em qualquer tela */
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 700;          /* Negrito forte */
+  color: var(--text);        /* Cor de texto principal */
+  line-height: 1.2;          /* Espaçamento entre linhas compacto para títulos grandes */
+  margin-bottom: 14px;       /* Espaço antes da descrição */
+}
+
+/* Parágrafo descritivo abaixo dos títulos de seção */
+.section-desc {
+  font-size: 1.05rem;       /* Ligeiramente maior que o texto base */
+  color: var(--gray-dark);  /* Cinza escuro: menos destaque que o título */
+  max-width: 560px;         /* Limita a largura para melhor legibilidade */
+  line-height: 1.7;         /* Espaçamento generoso entre linhas */
+}
+
+/* Container do cabeçalho de seção: centraliza tag + título + desc */
+.section-header {
+  text-align: center;   /* Centraliza todo o conteúdo */
+  margin-bottom: 56px;  /* Espaço generoso antes do conteúdo da seção */
+}
+
+/* Garante que a descrição centralizada não ocupe mais de 560px */
+.section-header .section-desc {
+  margin: 0 auto; /* Auto nas laterais para centralizar elemento com max-width */
+}
+
+
+/* ================================================================
+   5. ESPAÇAMENTO DAS SEÇÕES
+   ================================================================ */
+
+/* Padding vertical padrão de todas as seções (exceto Hero) */
+.section {
+  padding: 96px 0; /* 96px acima e abaixo = ritmo vertical generoso e elegante */
+}
+
+
+/* ================================================================
+   6. SISTEMA DE BOTÕES
+   Classes combinadas: btn (base) + variante (btn-primary, btn-outline)
+   + modificadores (btn-lg, btn-full)
+   ================================================================ */
+
+/* Estilo base compartilhado por todos os botões */
+.btn {
+  display: inline-flex;  /* Flex inline para alinhar ícone + texto horizontalmente */
+  align-items: center;   /* Alinha verticalmente ícone e texto */
+  gap: 8px;              /* Espaço entre ícone e texto */
+  padding: 13px 28px;    /* Espaço interno: verticalmente menor que horizontal */
+  border-radius: 99px;   /* Formato de pílula */
+  font-size: .95rem;     /* Tamanho do texto do botão */
+  font-weight: 600;      /* Semi-negrito para destaque */
+  border: 2px solid transparent; /* Borda transparente: preenchida nas variantes */
+  transition: var(--transition); /* Anima todas as propriedades no hover */
+  white-space: nowrap;   /* Impede que o texto do botão quebre em duas linhas */
+  text-decoration: none; /* Remove sublinhado quando usado em <a> */
+}
+
+/* ── Variante: Botão Primário (azul sólido) ── */
+.btn-primary {
+  background: var(--blue-main);  /* Fundo azul marinho */
+  color: #fff;                   /* Texto branco */
+  border-color: var(--blue-main);/* Borda da mesma cor do fundo */
+}
+
+/* Estado hover e focus-visible do botão primário */
+.btn-primary:hover, .btn-primary:focus-visible {
+  background: var(--blue-mid);    /* Tom levemente mais claro no hover */
+  border-color: var(--blue-mid);
+  box-shadow: 0 6px 24px rgba(13,71,161,.35); /* Sombra azul para efeito de elevação */
+  transform: translateY(-2px);                 /* Sobe 2px no hover */
+}
+
+/* ── Variante: Botão Outline (borda azul, fundo transparente) ── */
+.btn-outline {
+  background: transparent;       /* Sem fundo */
+  color: var(--blue-main);       /* Texto azul marinho */
+  border-color: var(--blue-main);/* Borda azul marinho */
+}
+
+/* Estado hover e focus-visible do botão outline */
+.btn-outline:hover, .btn-outline:focus-visible {
+  background: var(--blue-main); /* Preenche o fundo com azul no hover */
+  color: #fff;                  /* Texto vira branco */
+  transform: translateY(-2px);  /* Sobe 2px no hover */
+}
+
+/* ── Modificador: Botão Grande ── */
+.btn-lg {
+  padding: 16px 36px; /* Mais espaço interno que o padrão */
+  font-size: 1rem;    /* Texto ligeiramente maior */
+}
+
+/* ── Modificador: Botão Largura Total ── */
+.btn-full {
+  width: 100%;             /* Ocupa toda a largura do container pai */
+  justify-content: center; /* Centraliza o conteúdo interno */
+}
+
+
+/* ================================================================
+   7. HEADER
+   Cabeçalho fixo com efeito glassmorphism (desfoque de fundo)
+   Recebe a classe .scrolled via JavaScript ao rolar a página
+   ================================================================ */
+.header {
+  position: fixed;       /* Fica sempre no topo, mesmo ao rolar */
+  top: 0; left: 0; right: 0; /* Estica da esquerda à direita da tela */
+  z-index: 1000;         /* Fica sobre todo o conteúdo da página */
+  background: rgba(255,255,255,.92); /* Branco 92% opaco */
+  backdrop-filter: blur(16px);       /* Desfoca o conteúdo atrás (glassmorphism) */
+  -webkit-backdrop-filter: blur(16px); /* Prefixo webkit para Safari */
+  border-bottom: 1px solid rgba(79,195,247,.15); /* Borda inferior azul muito suave */
+  transition: box-shadow var(--transition); /* Anima a sombra ao rolar */
+}
+
+/* Sombra adicionada pelo JavaScript após scrollY > 24px */
+.header.scrolled {
+  box-shadow: 0 4px 24px rgba(13,71,161,.10); /* Sombra azul suave */
+}
+
+/* Wrapper interno do header: flex row com itens centralizados verticalmente */
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;    /* Espaço entre logo, nav e botão CTA */
+  height: 72px; /* Altura fixa do header */
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex; /*permite que os elementos fique lado a lado, 'logo + texto'*/
+  align-items: center; /*centraliza os elementos na vertical*/
+  gap: 10px;       /* Espaço entre ícone img e textos */
+  flex-shrink: 0;  /* Impede que a logo seja comprimida pelo flex */
+}
+
+.logo-icon img{
+  width: 170px;
+  height: auto;
+  /*display: flex;
+  align-items: center;
+  justify-content: center; /* Centraliza o SVG dentro do wrapper */
+}
+
+.logo-text {
+  display: flex; /*permite que os elementos fique lado a lado, 'logo + texto'*/
+  flex-direction: column; /* Nome acima, subtítulo abaixo */
+  line-height: 1.1;       /* Linhas próximas */
+}
+
+/* Nome principal da logo: Playfair Display, grande e azul marinho */
+.logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--blue-main);
+}
+
+/* Subtítulo da logo: pequeno, espaçado, azul claro*/ 
+.logo-sub {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .08em;  /* Espaçamento entre letras para efeito "all caps" */
+  color: var(--blue-light);
+  text-transform: uppercase;
+}
+
+/* ── Navegação Principal ── */
+.nav {
+  flex: 1; /* Ocupa todo o espaço disponível entre logo e botão CTA */
+}
+
+/* Lista de links: horizontal com flexbox */
+.nav-list {
+  display: flex; /*permite que os elementos fique lado a lado*/
+  align-items: center;
+  gap: 8px;               /* Espaço entre links */
+  justify-content: center; /* Centraliza os links no espaço disponível */
+}
+
+/* Cada link de navegação */
+.nav-link {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--gray-dark);   /* Cinza escuro no estado padrão */
+  padding: 6px 14px;         /* Área clicável generosa */
+  border-radius: 8px;        /* Arredondamento suave */
+  transition: var(--transition);
+}
+
+/* Estado hover e link ativo (seção visível na tela) */
+.nav-link:hover, .nav-link.active {
+  color: var(--blue-main);   /* Azul marinho */
+  background: var(--blue-soft); /* Fundo azul suavíssimo */
+}
+
+/* O botão CTA do header não deve encolher em telas intermediárias */
+.header-cta {
+  flex-shrink: 0;
+}
+
+/* ── Botão Hambúrguer (menu mobile) ── */
+.hamburger {
+  display: none;          /* Oculto em desktop; aparece em mobile via media query */
+  flex-direction: column;
+  gap: 5px;               /* Espaço entre as 3 linhas */
+  background: none;
+  border: none;
+  padding: 4px;
+  margin-left: auto;      /* Empurra para a direita quando o botão CTA está oculto */
+}
+
+/* Cada uma das 3 linhas do ícone hambúrguer */
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--blue-main); /* Linhas azul marinho */
+  border-radius: 2px;
+  transition: var(--transition); /* Anima a transformação em X */
+}
+
+/* Quando aberto (.open): primeira linha rota +45° e desce */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+/* Linha do meio: desaparece */
+.hamburger.open span:nth-child(2) { opacity: 0; }
+/* Terceira linha: rota -45° e sobe, formando um X com a primeira */
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ================================================================
+   8. HERO (Banner Principal)
+   Seção de tela cheia com fundo gradiente azul e elementos animados
+   ================================================================ */
+.hero {
+  position: relative;  /* Necessário para posicionar .hero-bg e .hero-scroll */
+  min-height: 100vh;   /* Ocupa pelo menos a altura total da viewport */
+  display: flex;
+  align-items: center; /* Centraliza o conteúdo verticalmente */
+  /* Gradiente diagonal do azul marinho ao azul médio */
+  background: linear-gradient(135deg, #0D47A1 0%, #1565C0 50%, #1976D2 100%);
+  overflow: hidden;    /* Oculta ondas que ultrapassam os limites */
+  padding-top: 72px;   /* Compensa a altura do header fixo */
+}
+
+/* Container do fundo animado: cobre toda a seção hero */
+.hero-bg { position: absolute; inset: 0; overflow: hidden; }
+
+/* Ondas circulares com gradiente radial: opacidade baixa para efeito sutil */
+.hero-wave {
+  position: absolute;
+  border-radius: 50%; /* Círculo perfeito */
+  opacity: .06;        /* Quase invisível: apenas uma textura */
+}
+
+/* Onda grande no canto superior direito */
+.wave-1 {
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, #4FC3F7, transparent); /* Do azul claro para transparente */
+  top: -300px; right: -200px; /* Parcialmente fora da tela */
+  animation: float 8s ease-in-out infinite; /* Anima suavemente para cima e baixo */
+}
+
+/* Onda menor no canto inferior esquerdo, animação reversa */
+.wave-2 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #4FC3F7, transparent);
+  bottom: -200px; left: -100px;
+  animation: float 10s ease-in-out infinite reverse; /* Sentido oposto ao wave-1 */
+}
+
+/* Bolhas flutuantes: círculos semi-transparentes espalhados pela seção */
+.hero-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(79,195,247,.12); /* Azul claro, muito transparente */
+  animation: bubble 6s ease-in-out infinite;
+}
+
+/* Posicionamento e dimensões individuais de cada bolha */
+.b1 { width: 80px;  height: 80px;  top: 20%;    left: 10%;  animation-delay: 0s;   }
+.b2 { width: 50px;  height: 50px;  top: 60%;    left: 5%;   animation-delay: 1s;   }
+.b3 { width: 120px; height: 120px; top: 10%;    right: 15%; animation-delay: 2s;   }
+.b4 { width: 40px;  height: 40px;  bottom: 20%; right: 10%; animation-delay: .5s;  }
+.b5 { width: 70px;  height: 70px;  bottom: 35%; left: 25%;  animation-delay: 1.5s; }
+
+/* Keyframe: sobe e desce suavemente com leve escala */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }      /* Posição inicial e final */
+  50%       { transform: translateY(-30px) scale(1.05); } /* No meio: sobe 30px e cresce 5% */
+}
+
+/* Keyframe: bolha sobe e aumenta opacidade no meio do ciclo */
+@keyframes bubble {
+  0%, 100% { transform: translateY(0);    opacity: .12; }
+  50%       { transform: translateY(-20px); opacity: .2;  }
+}
+
+/* Grid de 2 colunas do conteúdo do hero: texto | card visual */
+.hero-content {
+  position: relative; /* Fica acima do .hero-bg (z-index:2) */
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+  gap: 64px;                      /* Espaço entre as colunas */
+  align-items: center;            /* Alinha verticalmente ao centro */
+  padding: 80px 24px;             /* Padding interno do container do hero */
+}
+
+/* Pílula decorativa de destaque acima do H1 */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blue-light);                    /* Azul claro */
+  background: rgba(79,195,247,.15);            /* Fundo azul transparente */
+  border: 1px solid rgba(79,195,247,.3);       /* Borda azul sutil */
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 24px;
+}
+
+/* Título principal H1 do hero: fonte serifada grande, responsiva com clamp() */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem); /* Entre 2.2rem (mobile) e 3.5rem (desktop) */
+  font-weight: 700;
+  color: #fff;        /* Branco sobre fundo azul */
+  line-height: 1.15;  /* Compacto para títulos grandes */
+  margin-bottom: 20px;
+}
+
+/* A palavra "Qualidade" em itálico azul claro dentro do H1 */
+.hero-title em {
+  font-style: italic;
+  color: var(--blue-light); /* Contrasta com o branco do resto do título */
+}
+
+/* Subtítulo do hero: tom mais suave e tranquilo */
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,.8); /* Branco com 80% de opacidade */
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+
+/* Container flex dos botões de ação do hero */
+.hero-actions {
+  display: flex;
+  gap: 16px;        /* Espaço entre os botões */
+  flex-wrap: wrap;  /* Quebra para linha abaixo em telas pequenas */
+  margin-bottom: 48px;
+}
+
+/* No hero, o botão primário tem fundo BRANCO (inverte a lógica) */
+.hero-actions .btn-primary {
+  background: #fff;
+  color: var(--blue-main); /* Texto azul marinho sobre branco */
+  border-color: #fff;
+}
+
+/* Hover do botão primário branco no hero */
+.hero-actions .btn-primary:hover {
+  background: var(--blue-soft); /* Fundo azul suavíssimo */
+  border-color: var(--blue-soft);
+}
+
+/* No hero, o botão outline é branco e transparente */
+.hero-actions .btn-outline {
+  color: #fff;
+  border-color: rgba(255,255,255,.6); /* Borda branca semi-transparente */
+}
+
+/* Hover do botão outline branco no hero */
+.hero-actions .btn-outline:hover {
+  background: rgba(255,255,255,.15); /* Fundo branco super transparente */
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Container das 3 estatísticas da empresa no hero */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Cada bloco de estatística (número + rótulo) */
+.stat {
+  display: flex;
+  flex-direction: column; /* Número acima, rótulo abaixo */
+}
+
+/* Número da estatística: Playfair Display, grande, branco */
+.stat strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Rótulo da estatística: pequeno e levemente transparente */
+.stat span {
+  font-size: .8rem;
+  color: rgba(255,255,255,.65);
+}
+
+/* Separador vertical entre as estatísticas */
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,.25); /* Linha branca semi-transparente */
+}
+
+/* ── Elemento Visual do Hero (card de acompanhamento de pedido) ── */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  /* Animação de entrada: surge da direita ao carregar a página */
+  animation: hero-in .8s ease .4s both; /* .4s de delay; "both" aplica o estado inicial antes de começar */
+}
+
+/* Keyframe: entra deslizando da direita */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateX(40px); } /* Começa transparente e à direita */
+  to   { opacity: 1; transform: translateX(0); }    /* Termina visível na posição correta */
+}
+
+/* Wrapper com position:relative para posicionar o card-2 (notificação) */
+.hero-card-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px; /* Limita a largura máxima do card no desktop */
+}
+
+/* Card principal: efeito glassmorphism (vidro fosco sobre o fundo azul) */
+.hero-card {
+  background: rgba(255,255,255,.12);     /* Branco muito transparente */
+  backdrop-filter: blur(20px);           /* Desfoca o fundo atrás do card */
+  border: 1px solid rgba(255,255,255,.25); /* Borda branca sutil */
+  border-radius: 20px;
+  padding: 28px;
+  animation: float 6s ease-in-out infinite; /* Flutua suavemente */
+}
+
+/* Cabeçalho do card: ícone + título + subtítulo lado a lado */
+.hc-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px; /* Espaço antes da barra de progresso */
+}
+
+/* Ícone emoji do card: quadrado azul arredondado */
+.hc-icon {
+  font-size: 2rem;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(79,195,247,.2); /* Azul claro transparente */
+  border-radius: 14px;
+  flex-shrink: 0; /* Não encolhe com o flex */
+}
+
+/* Título principal do card (ex: "Pedido em andamento") */
+.hc-title { font-weight: 600; color: #fff; font-size: .95rem; }
+
+/* Subtítulo do card (ex: "15 peças · Entrega hoje") */
+.hc-sub { font-size: .8rem; color: rgba(255,255,255,.65); }
+
+/* Barra de progresso: flex row com pontos e linhas conectoras */
+.hc-progress { display: flex; align-items: center; gap: 0; }
+
+/* Cada etapa do progresso: ponto circular + label abaixo */
+.hc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto; /* Não cresce nem encolhe */
+}
+
+/* Label da etapa: pequeno, semi-transparente por padrão */
+.hc-step span { font-size: .7rem; color: rgba(255,255,255,.55); white-space: nowrap; }
+
+/* Etapas concluídas (done) e ativa (active) têm label branca */
+.hc-step.done span, .hc-step.active span { color: #fff; }
+
+/* Ponto circular da etapa: cinza semi-transparente por padrão */
+.hc-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.2); }
+
+/* Ponto de etapa concluída: azul claro sólido */
+.hc-step.done .hc-dot { background: var(--blue-light); }
+
+/* Ponto de etapa ativa: branco com halo (box-shadow) pulsante */
+.hc-step.active .hc-dot { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.2); }
+
+/* Linha conectora entre as etapas: ocupa o espaço flex restante */
+.hc-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,.15); /* Cinza transparente: pendente */
+  margin-bottom: 16px; /* Desce para alinhar com o ponto, não com o label */
+}
+
+/* Linha concluída: azul claro sólido */
+.hc-line.done { background: var(--blue-light); }
+
+/* Linha ativa: gradiente do azul claro para transparente */
+.hc-line.active { background: linear-gradient(90deg, var(--blue-light), rgba(255,255,255,.3)); }
+
+/* Card flutuante secundário (notificação): posicionado no canto inferior direito */
+.hero-card-2 {
+  position: absolute;
+  bottom: -62px; /* Ultrapassa o limite inferior do card principal */
+  right: -32px;  /* Ultrapassa o limite direito */
+  background: #fff; /* Branco sólido, contrasta com o card principal */
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-lg);
+  animation: float 6s ease-in-out infinite 1s; /* 1s de delay para não sincronizar com o card principal */
+}
+
+.hc2-icon { font-size: 1.5rem; } /* Ícone de confirmação (✅) */
+
+/* Texto do card-2: "Roupas prontas!" */
+.hero-card-2 strong { display: block; font-size: .9rem; color: var(--text); }
+
+/* Subtexto do card-2 */
+.hero-card-2 p { font-size: .75rem; color: var(--gray-dark); }
+
+/* Indicador de scroll: "role abaixo" fixado na parte inferior da seção hero */
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza exatamente no meio horizontal */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,.5);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Linha vertical animada que pulsa para indicar scroll */
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  /* Gradiente: aparece do branco transparente ao totalmente transparente */
+  background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+/* Keyframe: pulsação de opacidade da linha de scroll */
+@keyframes scroll-line {
+  0%, 100% { opacity: .5; } /* Semi-transparente */
+  50%       { opacity: 1;  } /* Totalmente visível no meio do ciclo */
+}
+
+
+/* ================================================================
+   9. SEÇÃO DE SERVIÇOS
+   Grid responsivo de cards com efeito hover e barra de destaque
+   ================================================================ */
+
+/* Seção de serviços com fundo cinza claro (alternado com branco) */
+.services { background: var(--gray-light); }
+
+/* Grid automático: cria quantas colunas couberem com mínimo de 300px */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo automático */
+  gap: 24px;
+}
+
+/* Card individual de serviço */
+.service-card {
+  background: #fff;
+  border-radius: var(--radius);      /* 16px */
+  padding: 32px 28px;
+  box-shadow: 0 2px 16px rgba(13,71,161,.06); /* Sombra azul muito suave */
+  transition: var(--transition);
+  border: 1px solid transparent;     /* Borda invisível: aparece no hover */
+  position: relative;                /* Necessário para o ::before posicionar a barra */
+  overflow: hidden;                  /* Oculta a barra ::before quando scaleX(0) */
+}
+
+/* Pseudo-elemento: barra horizontal de destaque no topo do card (aparece no hover) */
+.service-card::before {
+  content: '';             /* Obrigatório para pseudo-elementos aparecerem */
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;             /* Barra fina de 3px */
+  background: linear-gradient(90deg, var(--blue-main), var(--blue-light)); /* Gradiente azul */
+  transform: scaleX(0);    /* Começa retraída (largura zero) */
+  transform-origin: left;  /* Expande da esquerda para a direita */
+  transition: transform var(--transition);
+}
+
+/* No hover do card: sobe, aumenta sombra e mostra borda azul */
+.service-card:hover {
+  transform: translateY(-6px);             /* Sobe 6px */
+  box-shadow: var(--shadow-lg);           /* Sombra mais intensa */
+  border-color: rgba(79,195,247,.3);      /* Borda azul clara sutil */
+}
+
+/* No hover: expande a barra de destaque de 0 a 100% */
+.service-card:hover::before { transform: scaleX(1); }
+
+/* Ícone emoji do serviço: grande e com margem inferior */
+.sc-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+
+/* Título do serviço: Playfair Display, cor de texto principal */
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+/* Descrição do serviço: tamanho menor, cinza escuro */
+.service-card p { font-size: .9rem; color: var(--gray-dark); line-height: 1.65; }
+
+
+/* ================================================================
+   10. SEÇÃO DE DIFERENCIAIS
+   Grid de 2 colunas: lista à esquerda, card visual decorativo à direita
+   ================================================================ */
+
+/* Fundo branco (contrasta com a seção de serviços cinza) */
+.diferenciais { background: #fff; }
+
+/* Grid interno: texto (1fr) | visual (1fr) */
+.diff-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+/* Alinha textos à esquerda (diferente do centro padrão das section-header) */
+.diff-text .section-title { text-align: left; }
+.diff-text .section-desc  { text-align: left; }
+
+/* Grid interno da lista de diferenciais: 2 colunas */
+.diff-list { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Cada item da lista: ícone + texto lado a lado */
+.diff-list li { display: flex; align-items: flex-start; gap: 12px; }
+
+/* Ícone emoji do diferencial: não encolhe e tem margem-top para alinhar ao texto */
+.diff-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+/* Título do diferencial */
+.diff-list li strong { display: block; font-size: .9rem; color: var(--text); margin-bottom: 2px; }
+
+/* Descrição do diferencial */
+.diff-list li p { font-size: .82rem; color: var(--gray-dark); line-height: 1.5; }
+
+/* Wrapper do elemento visual: centraliza o card stack */
+.diff-visual { display: flex; justify-content: center; }
+
+/* Container relativo para posicionar o card central e os badges */
+.diff-card-stack { position: relative; width: 280px; height: 320px; }
+
+/* Card central do stack: gradiente azul com animação de flutuação */
+.diff-main-card {
+  position: absolute;
+  inset: 40px; /* 40px de todos os lados = recuado dentro do stack */
+  background: linear-gradient(135deg, var(--blue-main), var(--blue-mid));
+  border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  animation: float 7s ease-in-out infinite; /* Animação suave de levitação */
+}
+
+/* Ícone emoji grande dentro do card central */
+.dmc-icon { font-size: 3rem; margin-bottom: 12px; }
+
+/* Título dentro do card central */
+.dmc-text strong { display: block; font-size: 1rem; color: #fff; margin-bottom: 6px; }
+
+/* Descrição dentro do card central */
+.dmc-text p { font-size: .82rem; color: rgba(255,255,255,.75); line-height: 1.5; }
+
+/* Estrelas de avaliação douradas dentro do card */
+.dmc-rating { margin-top: 14px; font-size: 1.1rem; color: #FFD54F; letter-spacing: 2px; }
+
+/* Badges flutuantes (pílulas brancas) nos cantos do card stack */
+.diff-badge {
+  position: absolute;
+  background: #fff;
+  color: var(--blue-main);
+  font-size: .75rem; font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 99px; /* Formato pílula */
+  box-shadow: var(--shadow);
+  z-index: 2; /* Fica acima do card central */
+}
+
+.badge-tl { top: 0;    left: 0;  } /* Canto superior esquerdo */
+.badge-br { bottom: 0; right: 0; } /* Canto inferior direito */
+
+
+/* ================================================================
+   11. SEÇÃO COMO FUNCIONA
+   Timeline horizontal de 4 etapas com animação de entrada por scroll
+   ================================================================ */
+
+/* Fundo cinza claro (alternado com branco dos Diferenciais) */
+.como-funciona { background: var(--gray-light); }
+
+/* Flex row: etapas e conectores lado a lado */
+.steps-timeline { display: flex; align-items: flex-start; gap: 0; }
+
+/* Cada etapa: começa invisível, anima para visível quando .visible é adicionado pelo JS */
+.step {
+  flex: 1;           /* Divide igualmente o espaço disponível */
+  text-align: center;
+  padding: 0 16px;
+  position: relative;
+  opacity: 0;                          /* Invisível por padrão */
+  transform: translateY(20px);         /* Deslocada 20px para baixo */
+  transition: opacity .5s, transform .5s; /* Anima para posição e opacidade ao entrar */
+}
+
+/* Estado visível: aplicado pelo JS ao entrar no viewport */
+.step.visible { opacity: 1; transform: translateY(0); }
+
+/* Atrasos escalonados para cada etapa (nth-child considera os conectores) */
+.step:nth-child(1) { transition-delay: .1s; }
+.step:nth-child(3) { transition-delay: .2s; }
+.step:nth-child(5) { transition-delay: .3s; }
+.step:nth-child(7) { transition-delay: .4s; }
+
+/* Número circular da etapa (1, 2, 3, 4) */
+.step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%; /* Círculo perfeito */
+  background: var(--blue-main); /* Azul marinho */
+  color: #fff;
+  font-size: .85rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; /* Centraliza horizontalmente */
+}
+
+/* Ícone emoji grande da etapa */
+.step-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+
+/* Título da etapa */
+.step h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text); margin-bottom: 10px; }
+
+/* Descrição da etapa */
+.step p { font-size: .85rem; color: var(--gray-dark); line-height: 1.65; }
+
+/* Conector SVG entre as etapas: largura fixa, não cresce */
+.step-connector { width: 60px; flex-shrink: 0; margin-top: 60px; }
+.step-connector svg { width: 100%; }
+
+
+/* ================================================================
+   12. TABELA DE PREÇOS
+   Tabela semântica estilizada com hover e destaque de preços
+   ================================================================ */
+
+/* Fundo branco */
+.precos { background: #fff; }
+
+/* Centraliza e limita a largura da tabela */
+.precos-wrap { max-width: 600px; margin: 0 auto; }
+
+/* Tabela: ocupa a largura total sem bordas duplicadas entre células */
+.precos-table {
+  width: 100%;
+  border-collapse: collapse; /* Remove espaços entre células */
+  border-radius: var(--radius);
+  overflow: hidden;          /* Aplica border-radius nos cantos (necessário com overflow:hidden) */
+  box-shadow: var(--shadow);
+}
+
+/* Cabeçalho: fundo azul marinho, texto branco */
+.precos-table thead tr { background: var(--blue-main); color: #fff; }
+
+/* Células do cabeçalho */
+.precos-table th {
+  padding: 18px 28px;
+  text-align: left;
+  font-size: .9rem; font-weight: 600;
+  letter-spacing: .05em;
+}
+
+/* Linhas do corpo: borda inferior entre linhas */
+.precos-table tbody tr {
+  border-bottom: 1px solid rgba(79,195,247,.15); /* Azul claro muito sutil */
+  transition: background var(--transition);
+}
+
+/* Última linha não tem borda inferior */
+.precos-table tbody tr:last-child { border-bottom: none; }
+
+/* Hover nas linhas: fundo azul suavíssimo */
+.precos-table tbody tr:hover { background: var(--blue-soft); }
+
+/* Células do corpo */
+.precos-table td { padding: 16px 28px; font-size: .95rem; color: var(--text); display: table-cell; }
+
+/* Coluna de preço: alinhada à direita */
+.precos-table td:last-child { text-align: right; }
+
+/* Preço em negrito e cor azul marinho */
+.precos-table td strong { color: var(--blue-main); font-size: 1.05rem; }
+
+/* Margem do ícone emoji antes do nome do serviço */
+.pt-icon { margin-right: 8px; }
+
+/* Observação abaixo da tabela: ícone + texto */
+.precos-obs { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .83rem; color: var(--gray-dark); }
+
+
+/* ================================================================
+   13. SEÇÃO DE PLANOS MENSAIS
+   Grid de 3 cards de assinatura; o Premium tem tratamento especial
+   ================================================================ */
+
+/* Fundo cinza claro */
+.planos { background: var(--gray-light); }
+
+/* Grid de 3 colunas iguais */
+.planos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+
+/* Card de plano base */
+.plano-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  box-shadow: 0 2px 16px rgba(13,71,161,.07);
+  display: flex; flex-direction: column; gap: 24px; /* Distribui internamente em coluna */
+  position: relative; /* Para o badge .plano-popular */
+  transition: var(--transition);
+  border: 2px solid transparent; /* Borda invisível, aparece no featured */
+}
+
+/* Hover padrão do card */
+.plano-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+/* Card Premium: fundo gradiente azul e levemente maior */
+.plano-featured {
+  background: linear-gradient(135deg, var(--blue-main), var(--blue-mid));
+  border-color: var(--blue-light); /* Borda azul claro para destaque */
+  transform: scale(1.03);          /* 3% maior que os outros cards */
+}
+
+/* Hover do card Premium: mantém a escala e adiciona elevação */
+.plano-featured:hover { transform: scale(1.03) translateY(-4px); }
+
+/* Badge "Mais Popular": posicionado acima do card (fora do flow) */
+.plano-popular {
+  position: absolute;
+  top: -14px;              /* Ultrapassa o topo do card */
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza horizontalmente */
+  background: var(--blue-light);
+  color: var(--blue-main);
+  font-size: .72rem; font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 99px;
+  white-space: nowrap; /* Impede quebra de linha */
+}
+
+/* Cabeçalho do card: nome do plano + ícone lado a lado */
+.plano-header { display: flex; align-items: center; justify-content: space-between; }
+
+/* Nome do plano em Playfair Display */
+.plano-tag { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--blue-main); }
+
+/* No card Premium, o nome fica branco (sobre fundo azul) */
+.plano-featured .plano-tag { color: #fff; }
+
+/* Ícone emoji do plano */
+.plano-icon { font-size: 2rem; }
+
+/* Lista de features: flex column com flex:1 para empurrar o botão para o rodapé */
+.plano-features { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+/* Cada feature: ícone + texto */
+.plano-features li { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--gray-dark); }
+
+/* No Premium, as features ficam brancas semi-transparentes */
+.plano-featured .plano-features li { color: rgba(255,255,255,.85); }
+
+/* Botão do Premium: inverte as cores (branco sobre azul) */
+.plano-featured .btn-primary { background: #fff; color: var(--blue-main); border-color: #fff; }
+.plano-featured .btn-primary:hover { background: var(--blue-soft); }
+
+
+/* ================================================================
+   14. SEÇÃO SOBRE NÓS
+   Grid de 2 colunas: bloco visual | texto institucional
+   ================================================================ */
+
+/* Fundo branco */
+.sobre { background: #fff; }
+
+/* Grid de 2 colunas iguais */
+.sobre-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+/* Título e texto alinhados à esquerda na coluna de texto */
+.sobre-text .section-title { text-align: left; }
+
+/* Parágrafos do texto institucional */
+.sobre-text p { font-size: 1rem; color: var(--gray-dark); line-height: 1.8; margin-bottom: 16px; }
+
+/* Nome da empresa em negrito azul dentro do parágrafo */
+.sobre-text p strong { color: var(--blue-main); }
+
+/* Container flex das estatísticas: linha com divisor no topo */
+.sobre-stats {
+  display: flex; gap: 32px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(79,195,247,.2); /* Divisor azul sutil */
+}
+
+/* Cada bloco de estatística (número + rótulo) */
+.ss-item { display: flex; flex-direction: column; gap: 4px; }
+
+/* Número grande da estatística */
+.ss-item strong { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--blue-main); }
+
+/* Rótulo da estatística */
+.ss-item span { font-size: .8rem; color: var(--gray-dark); }
+
+/* ── Visual decorativo da seção Sobre ── */
+.sobre-visual { display: flex; justify-content: center; }
+
+/* Wrapper com dimensões fixas para posicionar o card flutuante */
+.sobre-img-wrap { position: relative; width: 360px; height: 400px; }
+
+/* Bloco de fundo com gradiente azul (placeholder para foto real) */
+.sobre-img-bg {
+  position: absolute; inset: 0;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--blue-soft) 0%, rgba(79,195,247,.25) 100%);
+  display: flex; align-items: center; justify-content: center; font-size: 8rem;
+}
+
+/* Emoji de bolhas centralizado via ::after (pseudo-elemento) */
+.sobre-img-bg::after {
+  content: '🫧';
+  font-size: 5rem; opacity: .5;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); /* Centraliza exatamente */
+}
+
+/* Mini-card azul ""+5 anos de experiência" sobreposicionado */
+.sobre-img-card {
+  position: absolute;
+  bottom: 28px; right: -28px; /* Ultrapassa o limite direito do wrapper */
+  background: var(--blue-main);
+  border-radius: 16px;
+  padding: 18px 22px;
+  text-align: center; color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.sic-icon { font-size: 1.8rem; margin-bottom: 4px; }
+.sobre-img-card strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+.sobre-img-card span { font-size: .75rem; opacity: .8; }
+
+
+/* ================================================================
+   15. SEÇÃO DE DEPOIMENTOS (Carrossel)
+   ================================================================ */
+
+/* Fundo cinza claro */
+.depoimentos { background: var(--gray-light); }
+
+/* Wrapper que clipa os cards fora do viewport do carrossel */
+.carousel-wrap { position: relative; overflow: hidden; }
+
+/* Trilha deslizante: grid com todas as colunas em sequência
+   O JS move esta div via style.transform = translateX(Xpx) */
+.carousel {
+  display: grid;
+  grid-template-columns: repeat(4, calc(100% / 1.2)); /* 4 colunas, cada uma 83.3% da largura */
+  gap: 24px;
+  transition: transform .5s cubic-bezier(.4,0,.2,1); /* Deslizamento suave */
+  cursor: grab; /* Cursor de mão para indicar que é arrastável */
+}
+
+.carousel:active { cursor: grabbing; } /* Cursor fechado durante o drag */
+
+/* Card individual de depoimento */
+.dep-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: 0 2px 16px rgba(13,71,161,.07);
+  flex-shrink: 0;
+  width: calc(100% / 1.2); /* Mesma largura que a coluna do grid */
+}
+
+/* Estrelas douradas de avaliação */
+.dep-stars { color: #FFD54F; font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 16px; }
+
+/* Citação do cliente em itálico */
+.dep-card blockquote p { font-size: .95rem; color: var(--gray-dark); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+
+/* Container do autor: avatar + nome + tempo de cliente */
+.dep-author { display: flex; align-items: center; gap: 12px; }
+
+/* Avatar circular com gradiente azul e iniciais brancas */
+.dep-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
+  color: #fff; font-size: .8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.dep-author strong { display: block; font-size: .9rem; color: var(--text); }
+.dep-author span   { font-size: .78rem; color: var(--gray-dark); }
+
+/* Controles do carrossel: centralizados abaixo dos cards */
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+
+/* Botões anterior/próximo: circulares com borda azul */
+.carousel-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(13,71,161,.2);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue-main);
+  transition: var(--transition);
+}
+
+/* Hover dos botões de controle: fundo azul, ícone branco */
+.carousel-btn:hover { background: var(--blue-main); color: #fff; border-color: var(--blue-main); }
+
+/* Container dos dots de navegação */
+.carousel-dots { display: flex; gap: 8px; }
+
+/* Dot individual: bolinha pequena e circular */
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(13,71,161,.2); /* Azul claro por padrão */
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0;
+}
+
+/* Dot ativo: azul marinho sólido e ligeiramente maior */
+.dot.active { background: var(--blue-main); transform: scale(1.3); }
+
+
+/* ================================================================
+   16. SEÇÃO FAQ (Perguntas Frequentes)
+   Acordeão acessível com seta animada
+   ================================================================ */
+
+/* Fundo branco */
+.faq { background: #fff; }
+
+/* Lista de perguntas centralizada e com largura máxima */
+.faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+/* Cada item do FAQ: borda azul sutil, overflow oculto */
+.faq-item {
+  border: 1px solid rgba(79,195,247,.25);
+  border-radius: var(--radius-sm);
+  overflow: hidden; /* Garante que o conteúdo não vaze ao colapsar */
+  background: #fff;
+  transition: border-color var(--transition);
+}
+
+/* Hover no item: borda azul claro mais visível */
+.faq-item:hover { border-color: var(--blue-light); }
+
+/* Botão da pergunta: flex row com pergunta à esquerda e seta à direita */
+.faq-q {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+  background: none; border: none;
+  font-size: .95rem; font-weight: 600; color: var(--text);
+  text-align: left; gap: 12px;
+  transition: color var(--transition);
+}
+
+.faq-q:hover { color: var(--blue-main); } /* Azul no hover */
+
+/* Quando o item está aberto (aria-expanded="true"): texto azul */
+.faq-q[aria-expanded="true"] { color: var(--blue-main); }
+
+/* Seta do FAQ: rota 180° quando aberta (via CSS, detectando aria-expanded) */
+.faq-arrow { flex-shrink: 0; transition: transform var(--transition); }
+.faq-q[aria-expanded="true"] .faq-arrow { transform: rotate(180deg); }
+
+/* Container da resposta: padding inferior ao revelar */
+.faq-a { padding: 0 24px 20px; }
+.faq-a p { font-size: .9rem; color: var(--gray-dark); line-height: 1.7; }
+
+
+/* ================================================================
+   17. SEÇÃO DE CONTATO
+   Grid de 2 colunas: formulário | bloco de informações
+   ================================================================ */
+
+/* Fundo cinza claro */
+.contato { background: var(--gray-light); }
+
+/* Grid: formulário mais largo (1.3fr) + informações (1fr) */
+.contato-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+
+/* Card do formulário: fundo branco com sombra */
+.contato-form { background: #fff; border-radius: var(--radius); padding: 40px 36px; box-shadow: var(--shadow); }
+
+/* Linha dupla do formulário: 2 colunas iguais (Nome + Telefone) */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Grupo de campo: label + input/select/textarea */
+.form-group { margin-bottom: 20px; }
+
+/* Label do campo */
+.form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+/* Asterisco obrigatório em azul */
+.form-group label span { color: var(--blue-main); }
+
+/* Estilos compartilhados por inputs, selects e textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(79,195,247,.3); /* Borda azul clara */
+  border-radius: var(--radius-sm);
+  font-family: inherit; /* Herda DM Sans do body */
+  font-size: .9rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none; /* Remove outline padrão; adicionamos nosso próprio no focus */
+}
+
+/* Estado de foco: borda azul marinho + halo azul suave */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue-main);
+  box-shadow: 0 0 0 3px rgba(13,71,161,.1); /* Halo azul de 3px */
+}
+
+/* Placeholder mais suave */
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #bbb; }
+
+/* Textarea: redimensionável apenas verticalmente, altura mínima */
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* Mensagem de sucesso exibida após envio do formulário */
+.form-success {
+  margin-top: 16px;
+  padding: 14px 20px;
+  background: #E8F5E9; /* Verde claro */
+  color: #2E7D32;      /* Verde escuro */
+  border-radius: var(--radius-sm);
+  font-size: .9rem; font-weight: 500;
+  text-align: center;
+}
+
+/* Container flex das informações de contato */
+.contato-info { display: flex; flex-direction: column; gap: 20px; }
+
+/* Cada bloco de informação (endereço, telefone, etc.) */
+.ci-block {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  box-shadow: 0 2px 10px rgba(13,71,161,.06);
+  transition: var(--transition);
+}
+
+/* Hover: sombra mais intensa e desloca levemente para a direita */
+.ci-block:hover { box-shadow: var(--shadow); transform: translateX(4px); }
+
+/* Ícone emoji do bloco de informação */
+.ci-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+
+/* Título do bloco (ex: "Endereço") */
+.ci-block strong { display: block; font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+
+/* Texto e links dentro do bloco */
+.ci-block p, .ci-block a { font-size: .88rem; color: var(--gray-dark); line-height: 1.5; }
+
+/* Hover nos links do bloco: azul marinho */
+.ci-block a:hover { color: var(--blue-main); }
+
+/* Container do iframe do mapa: cantos arredondados e sombra */
+.ci-map { border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow); }
+
+
+/* ================================================================
+   18. RODAPÉ
+   Fundo escuro com 3 colunas: marca | links | contato
+   ================================================================ */
+.footer {
+  background: var(--text); /* Azul escuríssimo (quase preto) */
+  color: rgba(255,255,255,.8); /* Texto branco com 80% de opacidade */
+  padding: 64px 0 0; /* Espaço generoso no topo; zero embaixo (a barra .footer-bottom tem seu próprio padding) */
+}
+
+/* Grid de 3 colunas: marca (2fr) | links (1fr) | contato (1.5fr) */
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.1); /* Divisor sutil entre colunas e barra de copyright */
+}
+
+/* Tagline da marca no rodapé */
+.footer-brand p { font-size: .88rem; line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+
+/* Cores da logo no rodapé (invertem para o fundo escuro) */
+.footer-brand .logo-name { color: var(--blue-light); } /* Azul claro sobre fundo escuro */
+.footer-brand .logo-sub  { color: rgba(79,195,247,.6); } /* Azul claro, mais transparente */
+
+/* Ícones das redes sociais: flex row */
+.footer-social { display: flex; gap: 12px; }
+
+/* Cada link de rede social: círculo com fundo semi-transparente */
+.social-link {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1); /* Fundo branco semi-transparente */
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.7);
+  transition: var(--transition);
+}
+
+/* Hover: fundo azul claro, ícone azul marinho, sobe */
+.social-link:hover { background: var(--blue-light); color: var(--blue-main); transform: translateY(-3px); }
+
+/* Títulos das colunas do rodapé */
+.footer-nav h3, .footer-contact h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: #fff;
+  margin-bottom: 20px;
+}
+
+/* Lista de links rápidos: coluna vertical */
+.footer-nav ul { display: flex; flex-direction: column; gap: 10px; }
+
+/* Links de navegação no rodapé */
+.footer-nav a { font-size: .88rem; color: rgba(255,255,255,.6); transition: color var(--transition); }
+.footer-nav a:hover { color: var(--blue-light); } /* Azul claro no hover */
+
+/* Remove itálico padrão do elemento <address> */
+.footer-contact address { font-style: normal; }
+
+/* Parágrafos de contato no rodapé */
+.footer-contact p { font-size: .88rem; margin-bottom: 8px; }
+
+/* Links de contato no rodapé */
+.footer-contact a { color: rgba(255,255,255,.6); transition: color var(--transition); }
+.footer-contact a:hover { color: var(--blue-light); }
+
+/* Barra de copyright: padding próprio */
+.footer-bottom { padding: 20px 0; }
+
+/* Texto de copyright: pequeno e muito transparente */
+.footer-bottom p { font-size: .8rem; color: rgba(255,255,255,.4); text-align: center; }
+
+
+/* ================================================================
+   19. BOTÃO FLUTUANTE DO WHATSAPP
+   Fixo no canto inferior direito com efeito de pulso animado
+   ================================================================ */
+.whatsapp-float {
+  position: fixed;    /* Fica na mesma posição independente do scroll */
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;       /* Acima de todo o conteúdo (mas abaixo do header: 1000) */
+  width: 60px; height: 60px;
+  border-radius: 50%; /* Círculo perfeito */
+  background: #25D366; /* Verde oficial do WhatsApp */
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(37,211,102,.45); /* Sombra verde */
+  transition: var(--transition);
+}
+
+/* Hover: cresce, sobe e sombra mais intensa */
+.whatsapp-float:hover { transform: scale(1.1) translateY(-4px); box-shadow: 0 12px 32px rgba(37,211,102,.5); color: #fff; }
+
+/* Pseudo-elemento ::before: cria o anel de pulso verde que se expande */
+.whatsapp-float::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: wa-pulse 2.5s ease-out infinite; /* Pulsa a cada 2.5s */
+}
+
+/* Keyframe do pulso: cresce e desvanece */
+@keyframes wa-pulse {
+  0%   { transform: scale(1);   opacity: .6; } /* Normal e semi-visível */
+  100% { transform: scale(1.8); opacity: 0;  } /* 80% maior e invisível */
+}
+
+/* Tooltip textual que aparece à esquerda do botão no hover */
+.whatsapp-tooltip {
+  position: absolute;
+  right: 70px; /* Posicionado à esquerda do botão */
+  background: #333; color: #fff;
+  font-size: .78rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;            /* Invisível por padrão */
+  pointer-events: none;  /* Não captura eventos de mouse */
+  transition: opacity .2s;
+}
+
+/* Tooltip aparece no hover do botão pai */
+.whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+
+/* ================================================================
+   20. BOTÃO VOLTAR AO TOPO
+   Aparece após 400px de scroll; controlado pelo JavaScript
+   ================================================================ */
+.back-to-top {
+  position: fixed;
+  bottom: 104px; /* Acima do botão de WhatsApp (60px + gap) */
+  right: 32px;
+  z-index: 999;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--blue-main);
+  color: #fff;
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+  opacity: 0;                  /* Invisível inicialmente */
+  transform: translateY(10px); /* Deslocado levemente para baixo */
+  transition: var(--transition);
+  pointer-events: none;        /* Não clicável enquanto invisível */
+}
+
+/* Estado visível (adicionado pelo JS): opaco e na posição correta */
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* Hover: escurece e sobe levemente */
+.back-to-top:hover { background: var(--blue-mid); transform: translateY(-2px); }
+
+
+/* ================================================================
+   21. ANIMAÇÕES DE ENTRADA POR SCROLL
+   A classe .fade-in é adicionada pelo JS; .visible é adicionada
+   pelo IntersectionObserver quando o elemento entra no viewport
+   ================================================================ */
+
+/* Estado inicial: invisível e deslocado para baixo */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+
+/* Estado visível: opaco e na posição correta */
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+
+/* ================================================================
+   22. RESPONSIVIDADE
+   Media queries ordenadas do maior para o menor breakpoint
+   ================================================================ */
+
+/* ── Tablet/Laptop intermediário (até 1024px) ── */
+@media (max-width: 1024px) {
+
+  /* Diferenciais e Sobre: muda de 2 colunas para 1 coluna */
+  .diff-inner, .sobre-inner { grid-template-columns: 1fr; gap: 48px; }
+
+  /* O visual (decorativo) aparece antes do texto ao empilhar */
+  .diff-visual, .sobre-visual { order: -1; }
+
+  /* Centraliza os títulos e descrições nas seções de 1 coluna */
+  .diff-text .section-title, .sobre-text .section-title { text-align: center; }
+  .diff-text .section-desc,  .sobre-text .section-desc  { text-align: center; margin: 0 auto; }
+
+  /* Planos: de 3 colunas para 1 coluna centralizada */
+  .planos-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+
+  /* Remove o scale do card Premium em telas menores */
+  .plano-featured { transform: none; }
+  .plano-featured:hover { transform: translateY(-4px); }
+
+  /* Hero: de 2 colunas para 1 coluna */
+  .hero-content { grid-template-columns: 1fr; text-align: center; gap: 48px; }
+
+  /* Centraliza o conteúdo do hero no mobile */
+  .hero-text { display: flex; flex-direction: column; align-items: center; }
+  .hero-sub { text-align: center; }
+  .hero-stats { justify-content: center; }
+
+  /* Rodapé: de 3 colunas para 2 colunas */
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  /* A marca do rodapé ocupa as 2 colunas */
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ── Mobile (até 768px) ── */
+@media (max-width: 768px) {
+
+  /* Reduz o padding das seções em mobile */
+  .section { padding: 64px 0; }
+
+  /* Oculta o botão CTA do header em mobile (usa o hambúrguer) */
+  .header-cta { display: none; }
+
+  /* Exibe o botão hambúrguer */
+  .hamburger { display: flex; }
+
+  /* Menu mobile: painel deslizante que desce de cima */
+  .nav {
+    position: fixed;
+    top: 72px; left: 0; right: 0; /* Abaixo do header */
+    background: #fff;
+    border-bottom: 1px solid rgba(79,195,247,.2);
+    padding: 20px 24px;
+    transform: translateY(-110%); /* Oculto acima da tela por padrão */
+    transition: transform .4s cubic-bezier(.4,0,.2,1);
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(13,71,161,.1);
+  }
+
+  /* Quando aberto (.open): desliza para a posição normal */
+  .nav.open { transform: translateY(0); }
+
+  /* Links empilhados verticalmente no menu mobile */
+  .nav-list { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .nav-list li { width: 100%; } /* Links com largura total para área de toque generosa */
+  .nav-link { display: block; width: 100%; padding: 12px 16px; font-size: 1rem; }
+
+  /* Hero em mobile: menos padding */
+  .hero-content { padding: 48px 24px; }
+
+  /* Oculta o card visual do hero em mobile (foca apenas no texto) */
+  .hero-visual { display: none; }
+
+  /* Oculta o indicador de scroll no mobile */
+  .hero-scroll { display: none; }
+
+  /* Timeline de etapas: de horizontal para vertical */
+  .steps-timeline { flex-direction: column; gap: 0; max-width: 400px; margin: 0 auto; }
+
+  /* Oculta os conectores SVG entre etapas no modo vertical */
+  .step-connector { display: none; }
+
+  /* Etapas com padding vertical no modo coluna */
+  .step { padding: 24px 16px; }
+
+  /* Seção de contato: de 2 colunas para 1 coluna */
+  .contato-inner { grid-template-columns: 1fr; gap: 32px; }
+
+  /* Linha dupla do formulário: de 2 para 1 coluna */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Menos padding no formulário em mobile */
+  .contato-form { padding: 28px 20px; }
+
+  /* Lista de diferenciais: de 2 para 1 coluna */
+  .diff-list { grid-template-columns: 1fr; }
+
+  /* Cards de serviço: de grid para coluna única */
+  .services-grid { grid-template-columns: 1fr; }
+
+  /* Rodapé: de 2 para 1 coluna */
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+
+  /* Reduz o bloco visual do Sobre em mobile */
+  .sobre-img-wrap { width: 280px; height: 300px; }
+  .sobre-img-card { right: -12px; } /* Menos projeção lateral */
+
+  /* Carrossel em mobile: cards ocupam 85% da largura da tela */
+  .dep-card { width: 85vw; }
+  .carousel { grid-template-columns: repeat(4, 85vw); }
+}
+
+/* ── Smartphone pequeno (até 480px) ── */
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; } /* Título menor em telas muito pequenas */
+
+  /* Botões do hero em coluna (um embaixo do outro) */
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  /* Estatísticas do Sobre: de linha para coluna */
+  .sobre-stats { flex-direction: column; gap: 16px; }
+
+  /* Tabela de preços: menos padding */
+  .precos-table th, .precos-table td { padding: 14px 16px; }
+
+  /* Botões flutuantes: mais próximos das bordas */
+  .whatsapp-float { bottom: 20px; right: 20px; }
+  .back-to-top    { bottom: 88px; right: 20px; }
+}
+
+
+/* ================================================================
+   23. FOCO VISÍVEL (Acessibilidade por Teclado)
+   Exibe um contorno azul claro ao navegar com Tab pelo site.
+   Isso garante que usuários de teclado saibam onde estão.
+   :focus-visible é mais seletivo que :focus (não aparece no clique)
+   ================================================================ */
+:focus-visible {
+  outline: 2px solid var(--blue-main); /* Contorno azul marinho */
+  outline-offset: 3px;                 /* Pequeno espaço entre o elemento e o contorno */
+  border-radius: 4px;                  /* Suaviza os cantos do contorno */
+}
